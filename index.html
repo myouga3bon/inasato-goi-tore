@@ -31,8 +31,8 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .hidden{display:none}
 .hero{background:#7dd3fc;border-radius:16px;margin:0 0 10px;padding:8px 10px 10px;text-align:center;position:relative}
 .hero-ears{display:block;height:74px;margin:0 auto}
+#sndBtn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:17px;line-height:1;cursor:pointer;padding:0}
 .hero h1{margin:2px 0 0;font-size:26px;color:#fff;letter-spacing:2px;font-weight:normal;text-shadow:0 0 1px #fff}
-.hero .btn.mini{position:absolute;top:8px;right:8px;width:auto}
 .mylevel{text-align:center;margin:10px 0 0;font-size:15px;color:#075985;background:#fff;border-radius:12px;padding:9px 8px;box-shadow:0 1px 4px rgba(3,105,161,.12)}
 .mylevel b{color:#0369a1;font-size:18px}.mylevel .st{color:#f59e0b;letter-spacing:1px}
 .wl{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #bae6fd;font-size:14px}.wl .rk{flex:0 0 34px;font-weight:bold;color:#64748b}.wl .rk.r1{color:#d97706}.wl .rk.r2{color:#64748b}.wl .rk.r3{color:#b45309}
@@ -91,8 +91,9 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 <div class="wrap">
 <button class="topbtn hidden" id="topBtn">▲ トップページ</button>
 
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none"></canvas>
 <div id="setup">
-  <div class="hero"><svg class="hero-ears" viewBox="60 70 392 285" aria-hidden="true"><line x1="256" y1="342" x2="256" y2="92.0" stroke="#fff1c9" stroke-width="9.0" stroke-linecap="round"/><ellipse cx="232.6" cy="312.0" rx="30.0" ry="19.0" transform="rotate(28 232.6 312.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="279.4" cy="312.0" rx="30.0" ry="19.0" transform="rotate(-28 279.4 312.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="234.3" cy="266.0" rx="27.8" ry="17.8" transform="rotate(28 234.3 266.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="277.7" cy="266.0" rx="27.8" ry="17.8" transform="rotate(-28 277.7 266.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="236.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(28 236.0 220.0)" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="276.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(-28 276.0 220.0)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="237.7" cy="174.0" rx="23.4" ry="15.4" transform="rotate(28 237.7 174.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="274.3" cy="174.0" rx="23.4" ry="15.4" transform="rotate(-28 274.3 174.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="239.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(28 239.5 128.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="272.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(-28 272.5 128.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="256" cy="102.0" rx="14.0" ry="24.0" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><line x1="122" y1="342" x2="122" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="102.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 102.1 316.5)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="141.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 141.9 316.5)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="103.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 103.6 277.4)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="140.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 140.4 277.4)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="105.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 105.0 238.3)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="139.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 139.0 238.3)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="122" cy="216.2" rx="11.9" ry="20.4" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><line x1="390" y1="342" x2="390" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="370.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 370.1 316.5)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="409.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 409.9 316.5)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="371.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 371.6 277.4)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="408.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 408.4 277.4)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="373.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 373.0 238.3)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="407.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 407.0 238.3)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="390" cy="216.2" rx="11.9" ry="20.4" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/></svg><h1>言葉アップ</h1></div>
+  <div class="hero"><svg class="hero-ears" viewBox="60 70 392 285" aria-hidden="true"><line x1="256" y1="342" x2="256" y2="92.0" stroke="#fff1c9" stroke-width="9.0" stroke-linecap="round"/><ellipse cx="232.6" cy="312.0" rx="30.0" ry="19.0" transform="rotate(28 232.6 312.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="279.4" cy="312.0" rx="30.0" ry="19.0" transform="rotate(-28 279.4 312.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="234.3" cy="266.0" rx="27.8" ry="17.8" transform="rotate(28 234.3 266.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="277.7" cy="266.0" rx="27.8" ry="17.8" transform="rotate(-28 277.7 266.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="236.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(28 236.0 220.0)" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="276.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(-28 276.0 220.0)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="237.7" cy="174.0" rx="23.4" ry="15.4" transform="rotate(28 237.7 174.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="274.3" cy="174.0" rx="23.4" ry="15.4" transform="rotate(-28 274.3 174.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="239.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(28 239.5 128.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="272.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(-28 272.5 128.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="256" cy="102.0" rx="14.0" ry="24.0" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><line x1="122" y1="342" x2="122" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="102.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 102.1 316.5)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="141.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 141.9 316.5)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="103.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 103.6 277.4)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="140.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 140.4 277.4)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="105.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 105.0 238.3)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="139.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 139.0 238.3)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="122" cy="216.2" rx="11.9" ry="20.4" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><line x1="390" y1="342" x2="390" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="370.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 370.1 316.5)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="409.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 409.9 316.5)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="371.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 371.6 277.4)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="408.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 408.4 277.4)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="373.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 373.0 238.3)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="407.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 407.0 238.3)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="390" cy="216.2" rx="11.9" ry="20.4" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/></svg><h1>言葉アップ</h1><button id="sndBtn" aria-label="音の入り切り">🔊</button></div>
 
   <div class="card cmp">
     <div class="row"><span class="lb">種類</span><div class="pills" id="gType">
@@ -110,10 +111,10 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
       <button class="pill" data-v="30">30問</button>
       <button class="pill" data-v="40">40問</button></div></div>
     <div class="row"><span class="lb">時間</span><div class="pills" id="gMode">
-      <button class="pill on" data-v="0">マイペース</button>
-      <button class="pill" data-v="7">7秒</button>
+      <button class="pill on" data-v="7">7秒</button>
       <button class="pill" data-v="5">5秒</button>
-      <button class="pill" data-v="3">3秒</button></div></div>
+      <button class="pill" data-v="3">3秒</button>
+      <button class="pill" data-v="0">マイペース</button></div></div>
   </div>
 
   <div class="brow">
@@ -1378,7 +1379,7 @@ const WORDS = RAW.trim().split("\n").map((l,i)=>{
 const BYKEY={}; WORDS.forEach(w=>BYKEY[w.key]=w);
 
 const $=s=>document.querySelector(s);
-const st = {type:"AB", lvs:new Set(), count:20, mode:0};
+const st = {type:"AB", lvs:new Set(), count:20, mode:7};
 let jitsu=false, autoT=null, Q=[], idx=0, correct=0, wrongList=[], locked=false, timer=null, tStart=0, lastCfg=null, weakMode=false;
 
 /* ---- 苦手リスト（ブラウザに保存できない環境でも動く） ---- */
@@ -1573,11 +1574,11 @@ function answer(i){
   }
   btns[q.pos].classList.add("ok");
   if(i===q.pos){
-    correct++; fb.textContent="せいかい！"; fb.classList.add("ok");
+    correct++; fb.textContent="せいかい！"; fb.classList.add("ok"); sfxOk();
     markRight(q.w.key);
   }else{
     btns[i]&&btns[i].classList.add("ng");
-    fb.textContent = i<0 ? "時間切れ…" : "ざんねん…"; fb.classList.add("ng");
+    fb.textContent = i<0 ? "時間切れ…" : "ざんねん…"; fb.classList.add("ng"); sfxNg();
     wrongList.push(q.w);
     markWrong(q.w.key);
   }
@@ -1612,6 +1613,7 @@ function finish(){
   const n=Q.length, pct=Math.round(correct/n*100);
   $("#rScore").textContent=`${correct} / ${n}`;
   $("#rMsg").textContent=`正答率 ${pct}%　`+(pct===100?"パーフェクト！":pct>=80?"よくできました！":pct>=60?"あと少し！まちがえた語を見直そう":"まちがえた語をくり返して覚えよう");
+  if(n>0 && correct===n) setTimeout(celebrate,250);
   const lc=$("#rLevelCard");
   if(jitsu){ lc.classList.remove("hidden"); renderLevel(); } else lc.classList.add("hidden");
   const box=$("#rWrong"); box.innerHTML="";
@@ -1625,6 +1627,58 @@ function finish(){
   });
 }
 
+/* ---- 音と演出 ---- */
+let soundOn=true; try{ soundOn=localStorage.getItem("goi_snd")!=="0"; }catch(e){}
+let AC=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC&&AC.state==="suspended") AC.resume(); return AC; }
+function tone(f,t0,dur,type,vol,pts){
+  const a=ac(); if(!a) return;
+  const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+t0;
+  o.type=type||"sine";
+  if(pts){ o.frequency.setValueAtTime(pts[0][1],t+pts[0][0]); pts.slice(1).forEach(q=>o.frequency.linearRampToValueAtTime(q[1],t+q[0])); }
+  else o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+dur+0.05);
+}
+function sfxOk(){ if(!soundOn) return; [1319,1568,2093,2637].forEach((f,i)=>{ tone(f,i*0.07,0.35,"sine",0.22); tone(f*2,i*0.07,0.2,"triangle",0.06); }); }
+function sfxNg(){ if(!soundOn) return; tone(0,0,0.38,"sine",0.32,[[0,200],[0.05,430],[0.12,230],[0.2,340],[0.3,215],[0.38,260]]); }
+function sfxFanfare(){
+  if(!soundOn) return;
+  [[523,0,.12],[523,.13,.12],[523,.26,.12],[659,.4,.3],[587,.72,.14],[659,.88,.14],[784,1.04,.9],[1047,1.04,.9]].forEach(([f,t,d])=>{
+    tone(f,t,d+.15,"sawtooth",0.13); tone(f*1.5,t,d+.1,"square",0.04); });
+}
+$("#sndBtn").onclick=()=>{ soundOn=!soundOn; try{ localStorage.setItem("goi_snd",soundOn?"1":"0"); }catch(e){} $("#sndBtn").textContent=soundOn?"🔊":"🔇"; if(soundOn){ ac(); sfxOk(); } };
+$("#sndBtn").textContent=soundOn?"🔊":"🔇";
+
+let fxRaf=null, fxEnd=0;
+function stopFx(){ if(fxRaf) cancelAnimationFrame(fxRaf); fxRaf=null; const c=$("#fx"); c.style.display="none"; }
+function celebrate(){
+  stopFx(); sfxFanfare();
+  const c=$("#fx"), W=c.width=innerWidth*devicePixelRatio, H=c.height=innerHeight*devicePixelRatio, x=c.getContext("2d");
+  const D=devicePixelRatio; c.style.display="block";
+  const cols=["#f472b6","#fbbf24","#38bdf8","#4ade80","#a78bfa","#fb923c","#fff"];
+  const conf=[], sp=[], rk=[]; const t0=performance.now(); fxEnd=t0+6500; let lastL=0;
+  for(let i=0;i<110;i++) conf.push({x:Math.random()*W,y:-Math.random()*H*0.8,vx:(Math.random()-.5)*2*D,vy:(2+Math.random()*3)*D,w:(6+Math.random()*6)*D,h:(10+Math.random()*8)*D,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length]});
+  function burst(bx,by){
+    const col=cols[Math.floor(Math.random()*6)];
+    for(let i=0;i<46;i++){ const a=Math.PI*2*i/46, v=(2+Math.random()*3.2)*D; sp.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?col:"#fff"}); }
+  }
+  function frame(now){
+    x.clearRect(0,0,W,H); const el=now-t0, fade=Math.min(1,(fxEnd-now)/800);
+    x.globalAlpha=Math.max(0,fade);
+    if(el<4800 && now-lastL>480){ lastL=now; rk.push({x:W*(0.15+Math.random()*0.7),y:H,ty:H*(0.15+Math.random()*0.3),vy:-9*D}); }
+    rk.forEach((r,i)=>{ r.y+=r.vy; x.fillStyle="#fde68a"; x.fillRect(r.x,r.y,3*D,10*D); if(r.y<=r.ty){ burst(r.x,r.y); rk.splice(i,1);} });
+    sp.forEach(q=>{ q.x+=q.vx; q.y+=q.vy; q.vy+=0.05*D; q.vx*=0.985; q.l-=0.012; x.globalAlpha=Math.max(0,q.l)*Math.max(0,fade); x.fillStyle=q.c; x.beginPath(); x.arc(q.x,q.y,2.6*D,0,7); x.fill(); });
+    for(let i=sp.length-1;i>=0;i--) if(sp[i].l<=0) sp.splice(i,1);
+    x.globalAlpha=Math.max(0,fade);
+    conf.forEach(p=>{ p.x+=p.vx+Math.sin(p.r)*D; p.y+=p.vy; p.r+=p.vr; if(p.y>H+20&&el<4500){ p.y=-20; p.x=Math.random()*W; }
+      x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore(); });
+    if(now<fxEnd) fxRaf=requestAnimationFrame(frame); else stopFx();
+  }
+  fxRaf=requestAnimationFrame(frame);
+}
+$("#fx").addEventListener("click",stopFx);
+
 $("#startBtn").onclick=()=>{ jitsu=false; weakMode=false; startQuiz(pool(),{count:st.count}); };
 $("#jitsuBtn").onclick=()=>{ jitsu=true; weakMode=false; startQuiz(jitsuWords(),{count:50}); };
 $("#weakBtn").onclick=()=>{
@@ -1632,12 +1686,12 @@ $("#weakBtn").onclick=()=>{
   const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean);
   if(ws.length) startQuiz(ws,{count:Math.min(st.count,ws.length)});
 };
-$("#againBtn").onclick=()=>{
+$("#againBtn").onclick=()=>{ stopFx();
   if(jitsu){ startQuiz(jitsuWords(),{count:50}); return; }
   if(weakMode){ const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean); if(!ws.length){goHome();return;} startQuiz(ws,{count:Math.min(ws.length,50)}); }
   else startQuiz(pool(),{count:st.count});
 };
-function goHome(){ clearInterval(timer); clearTimeout(autoT); $("#result").classList.add("hidden"); $("#quiz").classList.add("hidden"); $("#setup").classList.remove("hidden"); $("#topBtn").classList.add("hidden"); refresh(); }
+function goHome(){ stopFx(); clearInterval(timer); clearTimeout(autoT); $("#result").classList.add("hidden"); $("#quiz").classList.add("hidden"); $("#setup").classList.remove("hidden"); $("#topBtn").classList.add("hidden"); refresh(); }
 $("#homeBtn").onclick=goHome; $("#topBtn").onclick=goHome;
 refresh();
 </script>
