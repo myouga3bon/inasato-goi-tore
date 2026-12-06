@@ -35,7 +35,8 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .hero .btn.mini{position:absolute;top:8px;right:8px;width:auto}
 .mylevel{text-align:center;margin:10px 0 0;font-size:15px;color:#075985;background:#fff;border-radius:12px;padding:9px 8px;box-shadow:0 1px 4px rgba(3,105,161,.12)}
 .mylevel b{color:#0369a1;font-size:18px}.mylevel .st{color:#f59e0b;letter-spacing:1px}
-.wl{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #bae6fd;font-size:14px}.wl .w{flex:0 0 38%;font-weight:bold;color:#075985}.wl .m{flex:1;color:#334155}.wl .t{font-size:11px;color:#64748b}
+.wl{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed #bae6fd;font-size:14px}.wl .rk{flex:0 0 34px;font-weight:bold;color:#64748b}.wl .rk.r1{color:#d97706}.wl .rk.r2{color:#64748b}.wl .rk.r3{color:#b45309}
+.wl .w{flex:0 0 30%;font-weight:bold;color:#075985}.wl .m{flex:1;color:#334155}.wl .t{font-size:11px;color:#64748b}
 .head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
 .head h1{margin:0;font-size:20px}
 .btn.mini{display:inline-block;width:auto;padding:4px 14px;font-size:13px;border-radius:999px}
@@ -120,10 +121,11 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
     <button class="btn sub2" id="weakBtn" style="margin-top:0">苦手 <span id="weakN">0</span>語</button>
   </div>
   <button class="btn sub2" id="weakListBtn" style="margin-top:8px;font-size:13px;padding:7px" disabled>苦手単語の一覧を見る</button>
-  <div class="card hidden" id="weakList" style="margin-top:8px"><h2>苦手単語（単語と意味）</h2><div id="weakListBody"></div></div>
+  <div class="card hidden" id="weakList" style="margin-top:8px"><h2>苦手ランキング（まちがいが多い順）</h2><button class="btn" id="weakTrainBtn" style="margin:2px 0 8px">この苦手単語でトレーニング</button><div id="weakListBody"></div></div>
   <p class="weak" id="poolInfo"></p>
   <button class="btn" id="jitsuBtn" style="margin-top:6px">実力テスト50問チャレンジ！</button>
   <div class="mylevel" id="myLevel"></div>
+  <div class="card" style="margin-top:12px"><h2>学年ごとの仕上がり</h2><div id="masteryBars"></div><p class="note">連続で2回正解した語を「マスター」として数えます。</p></div>
 </div>
 
 <div id="quiz" class="hidden">
@@ -1385,6 +1387,17 @@ let weak={};
 try{ weak=JSON.parse(localStorage.getItem(WK)||"{}"); }catch(e){ weak={}; }
 function saveWeak(){ try{ localStorage.setItem(WK,JSON.stringify(weak)); }catch(e){} }
 function weakCount(){ return Object.keys(weak).length; }
+const PK="goi_prog_v1"; let prog={};
+try{ prog=JSON.parse(localStorage.getItem(PK)||"{}"); }catch(e){ prog={}; }
+function saveProg(){ try{ localStorage.setItem(PK,JSON.stringify(prog)); }catch(e){} }
+function markRight(k){
+  prog[k]=(prog[k]||0)+1;
+  if(weak[k]){ weak[k].streak=(weak[k].streak||0)+1; if(weak[k].streak>=5) delete weak[k]; }
+}
+function markWrong(k){
+  prog[k]=0;
+  weak[k]={streak:0,miss:((weak[k]&&weak[k].miss)||1)+(weak[k]?1:0)};
+}
 
 /* ---- 今のレベル表示 ---- */
 const LK="goi_level_v1";
@@ -1397,16 +1410,36 @@ function showMyLevel(){
   el.innerHTML=`今のあなたのレベルは <b>${LV_NAME[o.top]}</b>　<span class="st">${"★".repeat(k)}</span>${nm}`;
 }
 function renderWeakList(){
-  const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean).sort((a,b)=>a.lv-b.lv||a.t.localeCompare(b.t));
+  const ws=Object.keys(weak).map(k=>({w:BYKEY[k],miss:weak[k].miss||1})).filter(o=>o.w)
+    .sort((a,b)=>b.miss-a.miss||a.w.lv-b.w.lv);
   const box=$("#weakListBody"); box.innerHTML="";
-  ws.forEach(w=>{
-    const d=document.createElement("div"); d.className="wl";
-    d.innerHTML='<span class="w"></span><span class="m"></span>';
-    d.querySelector(".w").textContent=w.w+(w.r!==w.w?`（${w.r}）`:"");
-    const m=d.querySelector(".m"); m.textContent=w.m; const t=document.createElement("div"); t.className="t"; t.textContent=`${LV_NAME[w.lv]}・${TYPE_NAME[w.t]}`; m.appendChild(t);
+  let rank=0, prev=-1, shown=0;
+  ws.forEach(o=>{
+    shown++; if(o.miss!==prev){ rank=shown; prev=o.miss; }
+    const w=o.w, d=document.createElement("div"); d.className="wl";
+    d.innerHTML='<span class="rk"></span><span class="w"></span><span class="m"></span>';
+    const r=d.querySelector(".rk"); r.textContent=rank+"位"; if(rank<=3) r.classList.add("r"+rank);
+    const wd=d.querySelector(".w"); wd.textContent=w.w;
+    if(w.r!==w.w){ const rd=document.createElement("div"); rd.className="t"; rd.textContent=w.r; wd.appendChild(rd); }
+    const m=d.querySelector(".m"); m.textContent=w.m;
+    const t=document.createElement("div"); t.className="t"; t.textContent=`${o.miss}回まちがい・${LV_NAME[w.lv]}・${TYPE_NAME[w.t]}`; m.appendChild(t);
     box.appendChild(d);
   });
 }
+/* ---- 学年ごとの仕上がり（連続2回正解でマスター） ---- */
+function renderMastery(){
+  let h="";
+  for(let lv=1;lv<=6;lv++){
+    const ws=WORDS.filter(w=>w.lv===lv), m=ws.filter(w=>(prog[w.key]||0)>=2).length, p=Math.round(m/ws.length*100);
+    h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${p>=70?"hi":""}" style="width:${p}%"></i></span><span class="p" style="white-space:nowrap;flex:0 0 96px;text-align:right">${p}%　<small>${m}/${ws.length}</small></span></div>`;
+  }
+  $("#masteryBars").innerHTML=h;
+}
+$("#weakTrainBtn").onclick=()=>{
+  jitsu=false; weakMode=true;
+  const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean);
+  if(ws.length) startQuiz(ws,{count:Math.min(ws.length,50)});
+};
 $("#weakListBtn").onclick=()=>{
   const c=$("#weakList"), open=c.classList.toggle("hidden")===false;
   if(open) renderWeakList();
@@ -1451,7 +1484,7 @@ function refresh(){
   $("#weakListBtn").disabled = weakCount()===0;
   if(weakCount()===0) $("#weakList").classList.add("hidden");
   else if(!$("#weakList").classList.contains("hidden")) renderWeakList();
-  showMyLevel();
+  showMyLevel(); renderMastery();
   $("#startBtn").disabled = n<4;
 }
 
@@ -1532,23 +1565,23 @@ function answer(i){
   const fb=$("#fb");
   if(jitsu){
     if(i>=0) btns[i].classList.add("sel"); else { fb.textContent="時間切れ"; fb.classList.add("ng"); }
-    if(q.res){ if(weak[q.w.key]){ weak[q.w.key].streak=(weak[q.w.key].streak||0)+1; if(weak[q.w.key].streak>=5) delete weak[q.w.key]; } correct++; }
-    else{ wrongList.push(q.w); weak[q.w.key]={streak:0}; }
-    saveWeak();
+    if(q.res){ markRight(q.w.key); correct++; }
+    else{ wrongList.push(q.w); markWrong(q.w.key); }
+    saveWeak(); saveProg();
     const my=idx; autoT=setTimeout(()=>{ if(my===idx && jitsu && !$("#quiz").classList.contains("hidden")) nextQ(); }, i<0?700:350);
     return;
   }
   btns[q.pos].classList.add("ok");
   if(i===q.pos){
     correct++; fb.textContent="せいかい！"; fb.classList.add("ok");
-    if(weak[q.w.key]){ weak[q.w.key].streak=(weak[q.w.key].streak||0)+1; if(weak[q.w.key].streak>=5) delete weak[q.w.key]; }
+    markRight(q.w.key);
   }else{
     btns[i]&&btns[i].classList.add("ng");
     fb.textContent = i<0 ? "時間切れ…" : "ざんねん…"; fb.classList.add("ng");
     wrongList.push(q.w);
-    weak[q.w.key]={streak:0};
+    markWrong(q.w.key);
   }
-  saveWeak();
+  saveWeak(); saveProg();
   $("#qScore").textContent=scoreText();
   const nb=$("#nextBtn"); nb.textContent = idx+1<Q.length ? "次へ" : "結果を見る";
   if(i===q.pos){
@@ -1601,7 +1634,7 @@ $("#weakBtn").onclick=()=>{
 };
 $("#againBtn").onclick=()=>{
   if(jitsu){ startQuiz(jitsuWords(),{count:50}); return; }
-  if(weakMode){ const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean); if(!ws.length){goHome();return;} startQuiz(ws,{count:Math.min(st.count,ws.length)}); }
+  if(weakMode){ const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean); if(!ws.length){goHome();return;} startQuiz(ws,{count:Math.min(ws.length,50)}); }
   else startQuiz(pool(),{count:st.count});
 };
 function goHome(){ clearInterval(timer); clearTimeout(autoT); $("#result").classList.add("hidden"); $("#quiz").classList.add("hidden"); $("#setup").classList.remove("hidden"); $("#topBtn").classList.add("hidden"); refresh(); }
