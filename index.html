@@ -31,6 +31,11 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .hidden{display:none}
 .hero{background:#7dd3fc;border-radius:16px;margin:0 0 10px;padding:8px 10px 10px;text-align:center;position:relative}
 .hero-ears{display:block;height:74px;margin:0 auto}
+#rptBtn{position:absolute;top:8px;left:8px;height:34px;padding:0 14px;border-radius:17px;border:0;background:#ec4899;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+#rpt{position:fixed;inset:0;background:rgba(7,89,133,.65);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px}
+#rpt img{max-width:100%;max-height:68vh;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.3);background:#fff}
+#rpt .rb{display:flex;gap:8px;width:100%;max-width:420px}#rpt .rb .btn{margin:0;flex:1}
+.rk5{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border-radius:10px;background:#f0f9ff;color:#475569;font-size:14px}.rk5 b{flex:0 0 52px;color:#0369a1}.rk5.me{background:#ec4899;color:#fff;font-weight:bold}.rk5.me b{color:#fff}
 #sndBtn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:17px;line-height:1;cursor:pointer;padding:0}
 .hero h1{margin:2px 0 0;font-size:26px;color:#fff;letter-spacing:2px;font-weight:normal;text-shadow:0 0 1px #fff}
 .mylevel{text-align:center;margin:10px 0 0;font-size:15px;color:#075985;background:#fff;border-radius:12px;padding:9px 8px;box-shadow:0 1px 4px rgba(3,105,161,.12)}
@@ -47,7 +52,8 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .pill{padding:3px 10px;font-size:13px;border-width:1.5px;line-height:1.4}
 .pill.q{background:#fff;border-style:dashed}
 .brow{display:flex;gap:8px}
-.brow .btn:first-child{flex:2;padding:9px;font-size:15px}.brow .btn:last-child{flex:1;font-size:13px;padding:9px 6px}
+.brow .btn{flex:1;margin-top:0}#startBtn{padding:9px;font-size:15px}
+.mgauge{margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px 6px;box-shadow:0 1px 4px rgba(3,105,161,.12)}.mg-h{display:flex;justify-content:space-between;font-size:13px;color:#0369a1}.mg-h b{color:#ec4899;font-size:15px}.mg-bar{height:14px;background:#e0f2fe;border-radius:7px;overflow:hidden;margin:5px 0 2px}.mg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f9a8d4,#ec4899);border-radius:7px;transition:width .4s}.mg-s{display:flex;justify-content:space-between;font-size:10px;color:#64748b}
 #setup{margin-top:-34px}
 .weak{font-size:12px;margin:8px 0 0}
 
@@ -91,9 +97,10 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 <div class="wrap">
 <button class="topbtn hidden" id="topBtn">▲ トップページ</button>
 
+<div id="rpt"><img id="rptImg" alt=""><div class="rb"><button class="btn" id="rptShare">LINEに送る</button><button class="btn sub2" id="rptSave">画像を保存</button><button class="btn sub2" id="rptClose">とじる</button></div></div>
 <canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none"></canvas>
 <div id="setup">
-  <div class="hero"><svg class="hero-ears" viewBox="60 70 392 285" aria-hidden="true"><line x1="256" y1="342" x2="256" y2="92.0" stroke="#fff1c9" stroke-width="9.0" stroke-linecap="round"/><ellipse cx="232.6" cy="312.0" rx="30.0" ry="19.0" transform="rotate(28 232.6 312.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="279.4" cy="312.0" rx="30.0" ry="19.0" transform="rotate(-28 279.4 312.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="234.3" cy="266.0" rx="27.8" ry="17.8" transform="rotate(28 234.3 266.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="277.7" cy="266.0" rx="27.8" ry="17.8" transform="rotate(-28 277.7 266.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="236.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(28 236.0 220.0)" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="276.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(-28 276.0 220.0)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="237.7" cy="174.0" rx="23.4" ry="15.4" transform="rotate(28 237.7 174.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="274.3" cy="174.0" rx="23.4" ry="15.4" transform="rotate(-28 274.3 174.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="239.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(28 239.5 128.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="272.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(-28 272.5 128.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="256" cy="102.0" rx="14.0" ry="24.0" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><line x1="122" y1="342" x2="122" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="102.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 102.1 316.5)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="141.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 141.9 316.5)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="103.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 103.6 277.4)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="140.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 140.4 277.4)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="105.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 105.0 238.3)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="139.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 139.0 238.3)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="122" cy="216.2" rx="11.9" ry="20.4" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><line x1="390" y1="342" x2="390" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="370.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 370.1 316.5)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="409.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 409.9 316.5)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="371.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 371.6 277.4)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="408.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 408.4 277.4)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="373.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 373.0 238.3)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="407.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 407.0 238.3)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="390" cy="216.2" rx="11.9" ry="20.4" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/></svg><h1>言葉のちからアップ</h1><button id="sndBtn" aria-label="音の入り切り">🔊</button></div>
+  <div class="hero"><svg class="hero-ears" viewBox="60 70 392 285" aria-hidden="true"><line x1="256" y1="342" x2="256" y2="92.0" stroke="#fff1c9" stroke-width="9.0" stroke-linecap="round"/><ellipse cx="232.6" cy="312.0" rx="30.0" ry="19.0" transform="rotate(28 232.6 312.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="279.4" cy="312.0" rx="30.0" ry="19.0" transform="rotate(-28 279.4 312.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="234.3" cy="266.0" rx="27.8" ry="17.8" transform="rotate(28 234.3 266.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="277.7" cy="266.0" rx="27.8" ry="17.8" transform="rotate(-28 277.7 266.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="236.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(28 236.0 220.0)" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="276.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(-28 276.0 220.0)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="237.7" cy="174.0" rx="23.4" ry="15.4" transform="rotate(28 237.7 174.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="274.3" cy="174.0" rx="23.4" ry="15.4" transform="rotate(-28 274.3 174.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="239.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(28 239.5 128.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="272.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(-28 272.5 128.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="256" cy="102.0" rx="14.0" ry="24.0" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><line x1="122" y1="342" x2="122" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="102.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 102.1 316.5)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="141.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 141.9 316.5)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="103.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 103.6 277.4)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="140.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 140.4 277.4)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="105.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 105.0 238.3)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="139.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 139.0 238.3)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="122" cy="216.2" rx="11.9" ry="20.4" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><line x1="390" y1="342" x2="390" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="370.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 370.1 316.5)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="409.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 409.9 316.5)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="371.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 371.6 277.4)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="408.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 408.4 277.4)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="373.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 373.0 238.3)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="407.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 407.0 238.3)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="390" cy="216.2" rx="11.9" ry="20.4" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/></svg><h1>言葉のちからアップ</h1><button id="rptBtn">LINEで報告</button><button id="sndBtn" aria-label="音の入り切り">🔊</button></div>
 
   <div class="card cmp">
     <div class="row"><span class="lb">種類</span><div class="pills" id="gType">
@@ -119,14 +126,17 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 
   <div class="brow">
     <button class="btn" id="startBtn">テスト開始</button>
-    <button class="btn sub2" id="weakBtn" style="margin-top:0">苦手 <span id="weakN">0</span>語</button>
   </div>
-  <button class="btn sub2" id="weakListBtn" style="margin-top:8px;font-size:13px;padding:7px" disabled>苦手単語の一覧を見る</button>
-  <div class="card hidden" id="weakList" style="margin-top:8px"><h2>苦手ランキング（まちがいが多い順）</h2><button class="btn" id="weakTrainBtn" style="margin:2px 0 8px">この苦手単語でトレーニング</button><div id="weakListBody"></div></div>
+  <div class="brow" style="margin-top:8px">
+    <button class="btn sub2" id="weakListBtn" style="margin-top:0;font-size:13px;padding:9px 6px" disabled>マイ単語 <span id="weakN">0</span>語</button>
+    <button class="btn sub2" id="weakBtn" style="margin-top:0;font-size:13px;padding:9px 6px">マイ単語テスト</button>
+  </div>
+  <div class="mgauge"><div class="mg-h"><span>マイ単語ゲージ</span><b id="mgN">0語</b></div><div class="mg-bar"><i id="mgFill"></i></div><div class="mg-s"><span>0</span><span>25</span><span>50</span><span>75</span><span>100語</span></div></div>
+  <div class="card hidden" id="weakList" style="margin-top:8px"><h2>マイ単語ランキング（まちがいが多い順）</h2><button class="btn" id="weakTrainBtn" style="margin:2px 0 8px">マイ単語テスト（20問）</button><div id="weakListBody"></div></div>
   <p class="weak" id="poolInfo"></p>
+  <div class="card" style="margin-top:12px"><h2>学年ごとの仕上がり</h2><div id="masteryBars"></div></div>
+  <div class="card hidden" id="rankCard"><h2>語彙力ランキング</h2><div class="mylevel" id="myLevel"></div><div id="rankLadder"></div></div>
   <button class="btn" id="jitsuBtn" style="margin-top:6px">実力テスト50問チャレンジ！</button>
-  <div class="mylevel" id="myLevel"></div>
-  <div class="card" style="margin-top:12px"><h2>学年ごとの仕上がり</h2><div id="masteryBars"></div><p class="note">連続で2回正解した語を「マスター」として数えます。</p></div>
 </div>
 
 <div id="quiz" class="hidden">
@@ -1392,23 +1402,124 @@ const PK="goi_prog_v1"; let prog={};
 try{ prog=JSON.parse(localStorage.getItem(PK)||"{}"); }catch(e){ prog={}; }
 function saveProg(){ try{ localStorage.setItem(PK,JSON.stringify(prog)); }catch(e){} }
 function markRight(k){
-  prog[k]=(prog[k]||0)+1;
-  if(weak[k]){ weak[k].streak=(weak[k].streak||0)+1; if(weak[k].streak>=5) delete weak[k]; }
+  logDay(k,true);
+  if(!jitsu && st.mode>0 && st.mode<=5) prog[k]=(prog[k]||0)+1; /* マスターは5秒以内モードの連続正解のみ */
+  if(weak[k]){ weak[k].streak=(weak[k].streak||0)+1; if(weak[k].streak>=3) delete weak[k]; }
 }
 function markWrong(k){
+  logDay(k,false);
   prog[k]=0;
   weak[k]={streak:0,miss:((weak[k]&&weak[k].miss)||1)+(weak[k]?1:0)};
 }
 
+/* ---- きょうの記録と報告画像 ---- */
+const DK="goi_day_v1"; let dayLog={};
+try{ dayLog=JSON.parse(localStorage.getItem(DK)||"{}"); }catch(e){ dayLog={}; }
+function todayKey(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dayObj(){ const k=todayKey(); if(!dayLog[k]) dayLog[k]={n:0,ok:0,lv:{},miss:{}}; return dayLog[k]; }
+function saveDay(){
+  const ks=Object.keys(dayLog).sort(); while(ks.length>45) delete dayLog[ks.shift()];
+  try{ localStorage.setItem(DK,JSON.stringify(dayLog)); }catch(e){}
+}
+function logDay(k,ok){
+  const w=BYKEY[k]; if(!w) return; const d=dayObj();
+  d.n++; if(ok) d.ok++;
+  const a=d.lv[w.lv]||(d.lv[w.lv]=[0,0]); a[0]++; if(ok) a[1]++;
+  if(!ok) d.miss[k]=(d.miss[k]||0)+1;
+  saveDay();
+}
+function wrapText(x,t,maxW){
+  const out=[]; let line="";
+  for(const ch of t){ if(x.measureText(line+ch).width>maxW){ out.push(line); line=ch; } else line+=ch; }
+  if(line) out.push(line); return out;
+}
+async function makeReport(){
+  try{ await document.fonts.load('40px Kosugi'); }catch(e){}
+  const d=dayLog[todayKey()]||{n:0,ok:0,lv:{},miss:{}};
+  let lv=null; try{ lv=JSON.parse(localStorage.getItem(LK)||"null"); }catch(e){}
+  const misses=Object.keys(d.miss).map(k=>({w:BYKEY[k],c:d.miss[k]})).filter(o=>o.w).sort((a,b)=>b.c-a.c).slice(0,6);
+  const lvRows=[1,2,3,4,5,6].filter(l=>d.lv[l]);
+  const W=1080, P=60; let H=420+Math.max(1,lvRows.length)*92+(misses.length?150+misses.length*118:0)+(lv?230:0)+80;
+  const c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const F='"Kosugi","Hiragino Sans","Yu Gothic",sans-serif';
+  x.fillStyle="#f0f9ff"; x.fillRect(0,0,W,H);
+  x.fillStyle="#7dd3fc"; x.fillRect(0,0,W,250);
+  const pal=["#f9a8d4","#fdba74","#fde68a","#bbf7d0","#93c5fd","#c4b5fd"];
+  [[140,3,0],[W-140,3,2]].forEach(([cx,n,o])=>{ x.strokeStyle="#fff1c9"; x.lineWidth=7; x.beginPath(); x.moveTo(cx,225); x.lineTo(cx,225-n*40-20); x.stroke();
+    for(let i=0;i<n;i++) for(const sd of[-1,1]){ x.save(); x.translate(cx+sd*20,205-i*40); x.rotate(sd*-0.5); x.fillStyle=pal[(i*2+(sd>0)+o)%6]; x.strokeStyle="#fff1c9"; x.lineWidth=4; x.beginPath(); x.ellipse(0,0,24,14,0,0,7); x.fill(); x.stroke(); x.restore(); } });
+  x.fillStyle="#fff"; x.textAlign="center"; x.font="68px "+F; x.fillText("言葉のちからアップ",W/2,128);
+  const dt=new Date(); x.font="38px "+F; x.fillText(`${dt.getFullYear()}年${dt.getMonth()+1}月${dt.getDate()}日 きょうの勉強`,W/2,196);
+  let y=345; x.textAlign="left";
+  x.fillStyle="#0369a1"; x.font="40px "+F;
+  if(!d.n){ x.fillText("きょうはまだ問題を解いていません",P,y+40); y+=110; }
+  else{
+    const pc=Math.round(d.ok/d.n*100);
+    x.fillStyle="#fff"; x.beginPath(); x.roundRect(P,y-50,W-P*2,170,24); x.fill();
+    x.fillStyle="#475569"; x.font="34px "+F;
+    x.textAlign="center";
+    [["解いた問題",d.n+"問"],["正解",d.ok+"問"],["正答率",pc+"%"]].forEach(([a,b],i)=>{ const cx=P+(W-P*2)/6*(1+i*2); x.fillStyle="#64748b"; x.font="32px "+F; x.fillText(a,cx,y+4); x.fillStyle=i===2?"#ec4899":"#0369a1"; x.font="62px "+F; x.fillText(b,cx,y+86); });
+    x.textAlign="left"; y+=190;
+    x.fillStyle="#0369a1"; x.font="36px "+F; x.fillText("学年ごとの正解",P,y); y+=26;
+    lvRows.forEach(l=>{ const [n,ok]=d.lv[l]; const bw=560, by=y+16;
+      x.fillStyle="#0369a1"; x.font="36px "+F; x.fillText(LV_NAME[l],P,by+34);
+      x.fillStyle="#bae6fd"; x.beginPath(); x.roundRect(P+130,by+8,bw,34,17); x.fill();
+      x.fillStyle=ok/n>=0.7?"#f472b6":"#38bdf8"; x.beginPath(); x.roundRect(P+130,by+8,Math.max(12,bw*ok/n),34,17); x.fill();
+      x.fillStyle="#334155"; x.font="34px "+F; x.fillText(`${ok}/${n}問`,P+130+bw+24,by+36); y+=92; });
+    y+=24;
+  }
+  if(misses.length){
+    x.fillStyle="#ec4899"; x.font="38px "+F; x.fillText("きょうまちがえた単語",P,y+10); y+=50;
+    misses.forEach((o,i)=>{ x.fillStyle="#fff"; x.beginPath(); x.roundRect(P,y,W-P*2,104,18); x.fill();
+      x.fillStyle="#0369a1"; x.font="40px "+F; x.fillText(o.w.w+(o.w.r!==o.w.w?`（${o.w.r}）`:""),P+28,y+46);
+      x.fillStyle="#475569"; x.font="30px "+F; const m=wrapText(x,o.w.m,W-P*2-56)[0]||""; x.fillText(m,P+28,y+88); y+=118; });
+    y+=20;
+  }
+  if(lv){
+    const top=lv.top||0, k=lv.pct>=90?3:lv.pct>=80?2:1;
+    x.fillStyle="#ec4899"; x.beginPath(); x.roundRect(P,y,W-P*2,170,28); x.fill();
+    x.fillStyle="#fff"; x.textAlign="center"; x.font="34px "+F; x.fillText("あなたは 今",W/2,y+54);
+    x.font="62px "+F; x.fillText(top?`語彙力${RANK_NAME[top]}（${LV_NAME[top]}） ${"★".repeat(k)}`:`語彙力${RANK_NAME[1]}の手前`,W/2,y+128);
+    y+=230;
+  }
+  const out=document.createElement("canvas"); out.width=W; out.height=Math.max(y+40,600); out.getContext("2d").drawImage(c,0,0); return out;
+}
+let rptBlob=null, rptUrl="";
+$("#rptBtn").onclick=async()=>{
+  const c=await makeReport();
+  rptBlob=await new Promise(r=>c.toBlob(r,"image/png"));
+  if(rptUrl) URL.revokeObjectURL(rptUrl); rptUrl=URL.createObjectURL(rptBlob);
+  $("#rptImg").src=rptUrl; $("#rpt").style.display="flex";
+};
+$("#rptClose").onclick=()=>{ $("#rpt").style.display="none"; };
+$("#rptShare").onclick=async()=>{
+  if(!rptBlob) return;
+  const f=new File([rptBlob],"kotoba-houkoku-"+todayKey()+".png",{type:"image/png"});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:"きょうの勉強"}); return; }
+  }catch(e){ if(e&&e.name==="AbortError") return; }
+  $("#rptSave").click();
+};
+$("#rptSave").onclick=()=>{
+  if(!rptUrl) return;
+  const a=document.createElement("a"); a.href=rptUrl; a.download="kotoba-houkoku-"+todayKey()+".png";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
 /* ---- 今のレベル表示 ---- */
 const LK="goi_level_v1";
+const RANK_NAME=["","5級","4級","3級","2級","準1級","1級"];
 function showMyLevel(){
   let o=null; try{ o=JSON.parse(localStorage.getItem(LK)||"null"); }catch(e){}
-  const el=$("#myLevel");
-  if(!o){ el.innerHTML="実力テストに挑戦して、今のレベルを調べよう！"; return; }
-  if(!o.top){ el.innerHTML=`今のあなたのレベルは <b>${LV_NAME[1]}の手前</b>`; return; }
-  const k=o.pct>=90?3:o.pct>=80?2:1, nm=["","一つ星","二つ星","三つ星"][k];
-  el.innerHTML=`今のあなたのレベルは <b>${LV_NAME[o.top]}</b>　<span class="st">${"★".repeat(k)}</span>${nm}`;
+  const card=$("#rankCard");
+  if(!o){ card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  const top=o.top||0, k=o.pct>=90?3:o.pct>=80?2:1;
+  $("#myLevel").innerHTML = top
+    ? `あなたは 今 <b>語彙力${RANK_NAME[top]}（${LV_NAME[top]}）</b>　<span class="st">${"★".repeat(k)}</span>`
+    : `あなたは 今 <b>語彙力${RANK_NAME[1]}の手前</b>`;
+  let h="";
+  for(let lv=6;lv>=1;lv--) h+=`<div class="rk5${lv===top?" me":""}"><b>${RANK_NAME[lv]}</b><span>${LV_NAME[lv]}レベル</span>${lv===top?'<span style="margin-left:auto">← いまここ</span>':""}</div>`;
+  $("#rankLadder").innerHTML=h;
 }
 function renderWeakList(){
   const ws=Object.keys(weak).map(k=>({w:BYKEY[k],miss:weak[k].miss||1})).filter(o=>o.w)
@@ -1439,13 +1550,12 @@ function renderMastery(){
 $("#weakTrainBtn").onclick=()=>{
   jitsu=false; weakMode=true;
   const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean);
-  if(ws.length) startQuiz(ws,{count:Math.min(ws.length,50)});
+  if(ws.length) startQuiz(ws,{count:Math.min(ws.length,20)});
 };
 $("#weakListBtn").onclick=()=>{
   const c=$("#weakList"), open=c.classList.toggle("hidden")===false;
   if(open) renderWeakList();
-  $("#weakListBtn").textContent=open?"苦手単語の一覧を閉じる":"苦手単語の一覧を見る";
-};
+  };
 
 /* ---- 設定UI ---- */
 function buildLv(){
@@ -1481,6 +1591,7 @@ function refresh(){
   const n=pool().length;
   $("#poolInfo").textContent = st.lvs.size ? `この範囲の語数：${n}語（全${WORDS.length}語）` : "学年を選んでください（複数OK）";
   $("#weakN").textContent=weakCount();
+  $("#mgN").textContent=weakCount()+"語"; $("#mgFill").style.width=Math.min(100,weakCount())+"%";
   $("#weakBtn").disabled = weakCount()===0;
   $("#weakListBtn").disabled = weakCount()===0;
   if(weakCount()===0) $("#weakList").classList.add("hidden");
@@ -1606,6 +1717,7 @@ function renderLevel(){
   h+=`<div class="lrow" style="margin-top:14px"><span class="n" style="flex:0 0 auto">A 説明文</span><span class="p" style="text-align:left">${pc(ab.A)}%（${ab.A.c}/${ab.A.n}）</span><span class="n" style="flex:0 0 auto;margin-left:10px">B 物語文</span><span class="p" style="text-align:left">${pc(ab.B)}%（${ab.B.c}/${ab.B.n}）</span></div>`;
   $("#rBars").innerHTML=h;
   try{ localStorage.setItem(LK,JSON.stringify({top:top,pct:top?pc(per[top]):0})); }catch(e){}
+  try{ dayObj().jitsu={top:top}; saveDay(); }catch(e){}
 }
 function finish(){
   clearInterval(timer);
@@ -1684,11 +1796,11 @@ $("#jitsuBtn").onclick=()=>{ jitsu=true; weakMode=false; startQuiz(jitsuWords(),
 $("#weakBtn").onclick=()=>{
   jitsu=false; weakMode=true;
   const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean);
-  if(ws.length) startQuiz(ws,{count:Math.min(st.count,ws.length)});
+  if(ws.length) startQuiz(ws,{count:Math.min(20,ws.length)});
 };
 $("#againBtn").onclick=()=>{ stopFx();
   if(jitsu){ startQuiz(jitsuWords(),{count:50}); return; }
-  if(weakMode){ const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean); if(!ws.length){goHome();return;} startQuiz(ws,{count:Math.min(ws.length,50)}); }
+  if(weakMode){ const ws=Object.keys(weak).map(k=>BYKEY[k]).filter(Boolean); if(!ws.length){goHome();return;} startQuiz(ws,{count:Math.min(ws.length,20)}); }
   else startQuiz(pool(),{count:st.count});
 };
 function goHome(){ stopFx(); clearInterval(timer); clearTimeout(autoT); $("#result").classList.add("hidden"); $("#quiz").classList.add("hidden"); $("#setup").classList.remove("hidden"); $("#topBtn").classList.add("hidden"); refresh(); }
