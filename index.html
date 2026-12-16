@@ -31,11 +31,13 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .hidden{display:none}
 .hero{background:#7dd3fc;border-radius:16px;margin:0 0 10px;padding:8px 10px 10px;text-align:center;position:relative}
 .hero-ears{display:block;height:74px;margin:0 auto}
-#rptBtn{position:absolute;top:8px;left:8px;height:34px;padding:0 14px;border-radius:17px;border:0;background:#ec4899;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+#rptBtn{position:absolute;top:8px;left:8px;height:34px;padding:0 14px;border-radius:17px;border:0;background:#84cc16;color:#fff;font-weight:bold;text-shadow:0 1px 1px rgba(0,0,0,.25);font:inherit;font-size:14px;cursor:pointer}
 #rpt{position:fixed;inset:0;background:rgba(7,89,133,.65);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px}
 #rpt img{max-width:100%;max-height:68vh;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.3);background:#fff}
 #rpt .rb{display:flex;gap:8px;width:100%;max-width:420px}#rpt .rb .btn{margin:0;flex:1}
 .rk5{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border-radius:10px;background:#f0f9ff;color:#475569;font-size:14px}.rk5 b{flex:0 0 52px;color:#0369a1}.rk5.me{background:#ec4899;color:#fff;font-weight:bold}.rk5.me b{color:#fff}
+.allg{margin-top:12px;padding-top:10px;border-top:1px dashed #bae6fd}.ag-h{display:flex;justify-content:space-between;font-size:14px;color:#0369a1;font-weight:bold}.ag-h b{color:#ec4899;font-size:18px}.ag-bar{height:16px;background:#e0f2fe;border-radius:8px;overflow:hidden;margin:6px 0 3px}.ag-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dd3fc,#38bdf8 60%,#f472b6);border-radius:8px;transition:width .4s}.ag-s{font-size:12px;color:#64748b;text-align:right}
+.modal-bg{position:fixed;inset:0;background:rgba(7,89,133,.6);z-index:70;display:none;align-items:center;justify-content:center;padding:18px}.modal-bg .bx{background:#fff;border-radius:16px;padding:18px 16px;max-width:340px;width:100%;color:#075985;font-size:15px;line-height:1.7}
 #iosHow{position:fixed;inset:0;background:rgba(7,89,133,.6);z-index:70;display:none;align-items:center;justify-content:center;padding:18px}#iosHow .bx{background:#fff;border-radius:16px;padding:18px 16px;max-width:340px;width:100%;color:#075985;font-size:15px;line-height:1.8}#iosHow ol{margin:8px 0 12px;padding-left:22px}
 #sndBtn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:17px;line-height:1;cursor:pointer;padding:0}
 .hero h1{margin:2px 0 0;font-size:26px;color:#fff;letter-spacing:2px;font-weight:normal;text-shadow:0 0 1px #fff}
@@ -100,6 +102,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 
 <div id="rpt"><img id="rptImg" alt=""><div class="rb"><button class="btn" id="rptShare">LINEに送る</button><button class="btn sub2" id="rptSave">画像を保存</button><button class="btn sub2" id="rptClose">とじる</button></div></div>
 <div id="iosHow"><div class="bx"><b>ホーム画面に追加</b><ol><li>画面下の <b>共有ボタン</b>（□に↑）をタップ</li><li><b>「ホーム画面に追加」</b>をタップ</li><li>右上の <b>「追加」</b>をタップ</li></ol><button class="btn" id="iosOk" style="margin:0">とじる</button></div></div>
+<div id="needMy" class="modal-bg"><div class="bx"><b>報告できません</b><p style="margin:8px 0 12px">マイ単語テストをやってから報告してね。</p><button class="btn" id="needMyGo" style="margin:0 0 8px">マイ単語テストをやる</button><button class="btn sub2" id="needMyClose" style="margin:0">とじる</button></div></div>
 <canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none"></canvas>
 <div id="setup">
   <div class="hero"><svg class="hero-ears" viewBox="60 70 392 285" aria-hidden="true"><line x1="256" y1="342" x2="256" y2="92.0" stroke="#fff1c9" stroke-width="9.0" stroke-linecap="round"/><ellipse cx="232.6" cy="312.0" rx="30.0" ry="19.0" transform="rotate(28 232.6 312.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="279.4" cy="312.0" rx="30.0" ry="19.0" transform="rotate(-28 279.4 312.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="234.3" cy="266.0" rx="27.8" ry="17.8" transform="rotate(28 234.3 266.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="277.7" cy="266.0" rx="27.8" ry="17.8" transform="rotate(-28 277.7 266.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="236.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(28 236.0 220.0)" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="276.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(-28 276.0 220.0)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="237.7" cy="174.0" rx="23.4" ry="15.4" transform="rotate(28 237.7 174.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="274.3" cy="174.0" rx="23.4" ry="15.4" transform="rotate(-28 274.3 174.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="239.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(28 239.5 128.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="272.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(-28 272.5 128.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="256" cy="102.0" rx="14.0" ry="24.0" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><line x1="122" y1="342" x2="122" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="102.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 102.1 316.5)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="141.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 141.9 316.5)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="103.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 103.6 277.4)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="140.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 140.4 277.4)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="105.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 105.0 238.3)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="139.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 139.0 238.3)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="122" cy="216.2" rx="11.9" ry="20.4" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><line x1="390" y1="342" x2="390" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="370.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 370.1 316.5)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="409.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 409.9 316.5)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="371.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 371.6 277.4)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="408.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 408.4 277.4)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="373.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 373.0 238.3)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="407.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 407.0 238.3)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="390" cy="216.2" rx="11.9" ry="20.4" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/></svg><h1>言葉のちからアップ</h1><button id="rptBtn">LINEで報告</button><button id="sndBtn" aria-label="音の入り切り">🔊</button></div>
@@ -137,7 +140,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
   <div class="mgauge"><div class="mg-h"><span>マイ単語ゲージ</span><b id="mgN">0語</b></div><div class="mg-bar"><i id="mgFill"></i></div><div class="mg-s"><span>0</span><span>25</span><span>50</span><span>75</span><span>100語</span></div></div>
   <div class="card hidden" id="weakList" style="margin-top:8px"><h2>マイ単語ランキング（まちがいが多い順）</h2><button class="btn" id="weakTrainBtn" style="margin:2px 0 8px">マイ単語テスト（20問）</button><div id="weakListBody"></div></div>
   <p class="weak" id="poolInfo"></p>
-  <div class="card" style="margin-top:12px"><h2>学年ごとの仕上がり</h2><div id="masteryBars"></div></div>
+  <div class="card" style="margin-top:12px"><h2>学年ごとのクリア（2回連続正解でクリア）</h2><div id="masteryBars"></div><div class="allg"><div class="ag-h"><span>全体仕上がりゲージ</span><b id="allP">0%</b></div><div class="ag-bar"><i id="allFill"></i></div><div class="ag-s" id="allN"></div></div></div>
   <div class="card hidden" id="rankCard"><h2>語彙力ランキング</h2><div class="mylevel" id="myLevel"></div><div id="rankLadder"></div></div>
   <button class="btn" id="jitsuBtn" style="margin-top:6px">実力テスト50問チャレンジ！</button>
 </div>
@@ -172,7 +175,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
   </div>
   <div class="card" id="rWrongCard"><h2>まちがえた語</h2><div id="rWrong"></div></div>
   <button class="btn" id="againBtn">もう一度</button>
-  <button class="btn sub2" id="homeBtn">設定にもどる</button>
+  <button class="btn sub2" id="homeBtn">トップにもどる</button>
 </div>
 
 </div>
@@ -1406,7 +1409,7 @@ try{ prog=JSON.parse(localStorage.getItem(PK)||"{}"); }catch(e){ prog={}; }
 function saveProg(){ try{ localStorage.setItem(PK,JSON.stringify(prog)); }catch(e){} }
 function markRight(k){
   logDay(k,true);
-  if(!jitsu && st.mode>0 && st.mode<=5) prog[k]=(prog[k]||0)+1; /* マスターは5秒以内モードの連続正解のみ */
+  if(!jitsu && st.mode>0 && st.mode<=7) prog[k]=(prog[k]||0)+1; /* クリアは7秒以内モードの連続正解（マイペース・実力テストは対象外） */
   if(weak[k]){ weak[k].streak=(weak[k].streak||0)+1; if(weak[k].streak>=3) delete weak[k]; }
 }
 function markWrong(k){
@@ -1506,11 +1509,14 @@ async function makeReport(){
 }
 let rptBlob=null, rptUrl="";
 $("#rptBtn").onclick=async()=>{
+  if(weakCount()>0 && !(dayLog[todayKey()]&&dayLog[todayKey()].my)){ $("#needMy").style.display="flex"; return; }
   const c=await makeReport();
   rptBlob=await new Promise(r=>c.toBlob(r,"image/png"));
   if(rptUrl) URL.revokeObjectURL(rptUrl); rptUrl=URL.createObjectURL(rptBlob);
   $("#rptImg").src=rptUrl; $("#rpt").style.display="flex";
 };
+$("#needMyClose").onclick=()=>{ $("#needMy").style.display="none"; };
+$("#needMyGo").onclick=()=>{ $("#needMy").style.display="none"; $("#weakBtn").click(); };
 $("#rptClose").onclick=()=>{ $("#rpt").style.display="none"; };
 $("#rptShare").onclick=async()=>{
   if(!rptBlob) return;
@@ -1567,6 +1573,8 @@ function renderMastery(){
     h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${p>=70?"hi":""}" style="width:${p}%"></i></span><span class="p" style="white-space:nowrap;flex:0 0 96px;text-align:right">${p}%　<small>${m}/${ws.length}</small></span></div>`;
   }
   $("#masteryBars").innerHTML=h;
+  const tot=WORDS.length, cl=WORDS.filter(w=>(prog[w.key]||0)>=2).length, ap=Math.round(cl/tot*100);
+  $("#allP").textContent=ap+"%"; $("#allFill").style.width=ap+"%"; $("#allN").textContent=cl+" / "+tot+"語クリア";
 }
 $("#weakTrainBtn").onclick=()=>{
   jitsu=false; weakMode=true;
@@ -1742,6 +1750,7 @@ function renderLevel(){
 }
 function finish(){
   clearInterval(timer);
+  if(weakMode&&!jitsu){ try{ dayObj().my=true; saveDay(); }catch(e){} }
   $("#quiz").classList.add("hidden"); $("#result").classList.remove("hidden");
   const n=Q.length, pct=Math.round(correct/n*100);
   $("#rScore").textContent=`${correct} / ${n}`;
