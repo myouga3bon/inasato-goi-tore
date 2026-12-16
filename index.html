@@ -36,6 +36,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 #rpt img{max-width:100%;max-height:68vh;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.3);background:#fff}
 #rpt .rb{display:flex;gap:8px;width:100%;max-width:420px}#rpt .rb .btn{margin:0;flex:1}
 .rk5{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border-radius:10px;background:#f0f9ff;color:#475569;font-size:14px}.rk5 b{flex:0 0 52px;color:#0369a1}.rk5.me{background:#ec4899;color:#fff;font-weight:bold}.rk5.me b{color:#fff}
+#iosHow{position:fixed;inset:0;background:rgba(7,89,133,.6);z-index:70;display:none;align-items:center;justify-content:center;padding:18px}#iosHow .bx{background:#fff;border-radius:16px;padding:18px 16px;max-width:340px;width:100%;color:#075985;font-size:15px;line-height:1.8}#iosHow ol{margin:8px 0 12px;padding-left:22px}
 #sndBtn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:17px;line-height:1;cursor:pointer;padding:0}
 .hero h1{margin:2px 0 0;font-size:26px;color:#fff;letter-spacing:2px;font-weight:normal;text-shadow:0 0 1px #fff}
 .mylevel{text-align:center;margin:10px 0 0;font-size:15px;color:#075985;background:#fff;border-radius:12px;padding:9px 8px;box-shadow:0 1px 4px rgba(3,105,161,.12)}
@@ -98,9 +99,11 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 <button class="topbtn hidden" id="topBtn">▲ トップページ</button>
 
 <div id="rpt"><img id="rptImg" alt=""><div class="rb"><button class="btn" id="rptShare">LINEに送る</button><button class="btn sub2" id="rptSave">画像を保存</button><button class="btn sub2" id="rptClose">とじる</button></div></div>
+<div id="iosHow"><div class="bx"><b>ホーム画面に追加</b><ol><li>画面下の <b>共有ボタン</b>（□に↑）をタップ</li><li><b>「ホーム画面に追加」</b>をタップ</li><li>右上の <b>「追加」</b>をタップ</li></ol><button class="btn" id="iosOk" style="margin:0">とじる</button></div></div>
 <canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none"></canvas>
 <div id="setup">
   <div class="hero"><svg class="hero-ears" viewBox="60 70 392 285" aria-hidden="true"><line x1="256" y1="342" x2="256" y2="92.0" stroke="#fff1c9" stroke-width="9.0" stroke-linecap="round"/><ellipse cx="232.6" cy="312.0" rx="30.0" ry="19.0" transform="rotate(28 232.6 312.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="279.4" cy="312.0" rx="30.0" ry="19.0" transform="rotate(-28 279.4 312.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="234.3" cy="266.0" rx="27.8" ry="17.8" transform="rotate(28 234.3 266.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="277.7" cy="266.0" rx="27.8" ry="17.8" transform="rotate(-28 277.7 266.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="236.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(28 236.0 220.0)" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="276.0" cy="220.0" rx="25.6" ry="16.6" transform="rotate(-28 276.0 220.0)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="237.7" cy="174.0" rx="23.4" ry="15.4" transform="rotate(28 237.7 174.0)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="274.3" cy="174.0" rx="23.4" ry="15.4" transform="rotate(-28 274.3 174.0)" fill="#fdba74" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="239.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(28 239.5 128.0)" fill="#fde68a" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="272.5" cy="128.0" rx="21.2" ry="14.2" transform="rotate(-28 272.5 128.0)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="5.0"/><ellipse cx="256" cy="102.0" rx="14.0" ry="24.0" fill="#93c5fd" stroke="#fff1c9" stroke-width="5.0"/><line x1="122" y1="342" x2="122" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="102.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 102.1 316.5)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="141.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 141.9 316.5)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="103.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 103.6 277.4)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="140.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 140.4 277.4)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="105.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 105.0 238.3)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="139.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 139.0 238.3)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="122" cy="216.2" rx="11.9" ry="20.4" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><line x1="390" y1="342" x2="390" y2="207.7" stroke="#fff1c9" stroke-width="7.6" stroke-linecap="round"/><ellipse cx="370.1" cy="316.5" rx="25.5" ry="16.1" transform="rotate(28 370.1 316.5)" fill="#bbf7d0" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="409.9" cy="316.5" rx="25.5" ry="16.1" transform="rotate(-28 409.9 316.5)" fill="#93c5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="371.6" cy="277.4" rx="23.6" ry="15.1" transform="rotate(28 371.6 277.4)" fill="#c4b5fd" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="408.4" cy="277.4" rx="23.6" ry="15.1" transform="rotate(-28 408.4 277.4)" fill="#f9a8d4" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="373.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(28 373.0 238.3)" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="407.0" cy="238.3" rx="21.8" ry="14.1" transform="rotate(-28 407.0 238.3)" fill="#fde68a" stroke="#fff1c9" stroke-width="4.2"/><ellipse cx="390" cy="216.2" rx="11.9" ry="20.4" fill="#fdba74" stroke="#fff1c9" stroke-width="4.2"/></svg><h1>言葉のちからアップ</h1><button id="rptBtn">LINEで報告</button><button id="sndBtn" aria-label="音の入り切り">🔊</button></div>
+  <button class="btn" id="installBtn" style="display:none;margin:0 0 10px">📲 ホーム画面にアプリを追加</button>
 
   <div class="card cmp">
     <div class="row"><span class="lb">種類</span><div class="pills" id="gType">
@@ -1411,6 +1414,24 @@ function markWrong(k){
   prog[k]=0;
   weak[k]={streak:0,miss:((weak[k]&&weak[k].miss)||1)+(weak[k]?1:0)};
 }
+
+/* ---- ホーム画面に追加 ---- */
+(function(){
+  const btn=$("#installBtn"); let dp=null;
+  const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const iosSafari=ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|Line\//.test(ua);
+  function upd(){ btn.style.display=(!standalone()&&(dp||iosSafari))?"block":"none"; }
+  window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); dp=e; upd(); });
+  window.addEventListener("appinstalled",()=>{ dp=null; btn.style.display="none"; });
+  btn.onclick=async()=>{
+    if(dp){ dp.prompt(); try{ const r=await dp.userChoice; if(r.outcome==="accepted"){ dp=null; btn.style.display="none"; } }catch(e){} }
+    else if(iosSafari){ $("#iosHow").style.display="flex"; }
+  };
+  $("#iosOk").onclick=()=>{ $("#iosHow").style.display="none"; };
+  try{ matchMedia("(display-mode: standalone)").addEventListener("change",upd); }catch(e){}
+  upd();
+})();
 
 /* ---- きょうの記録と報告画像 ---- */
 const DK="goi_day_v1"; let dayLog={};
