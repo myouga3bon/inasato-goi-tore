@@ -55,6 +55,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .row .pills{gap:5px;flex:1}
 .pill{padding:3px 10px;font-size:13px;border-width:1.5px;line-height:1.4}
 .pill.q{background:#fff;border-style:dashed}
+.pill.q[data-q="clr"]{background:#dcfce7;border-color:#86efac;color:#166534}
 .brow{display:flex;gap:8px}
 .brow .btn{flex:1;margin-top:0}#startBtn{padding:9px;font-size:15px}
 .mgauge{margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px 6px;box-shadow:0 1px 4px rgba(3,105,161,.12)}.mg-h{display:flex;justify-content:space-between;font-size:13px;color:#0369a1}.mg-h b{color:#ec4899;font-size:15px}.mg-bar{height:14px;background:#e0f2fe;border-radius:7px;overflow:hidden;margin:5px 0 2px}.mg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f9a8d4,#ec4899);border-radius:7px;transition:width .4s}.mg-s{display:flex;justify-content:space-between;font-size:10px;color:#64748b}
@@ -111,7 +112,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 
   <div class="card cmp">
     <div class="row"><span class="lb">種類</span><div class="pills" id="gType">
-      <button class="pill on" data-v="AB">A＋B</button>
+      <button class="pill on" data-v="AB">A＋B 説明文＋物語文</button>
       <button class="pill" data-v="A">A 説明文</button>
       <button class="pill" data-v="B">B 物語文</button></div></div>
     <div class="row"><span class="lb">学年</span><div class="pills"><span id="gLv" style="display:contents"></span><span id="gLvQuick" style="display:contents">
@@ -142,7 +143,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
   <div class="card hidden" id="weakList" style="margin-top:8px"><h2>マイ単語ランキング（まちがいが多い順）</h2><button class="btn" id="weakTrainBtn" style="margin:2px 0 8px">マイ単語テスト（20問）</button><div id="weakListBody"></div></div>
   <p class="weak" id="poolInfo"></p>
   <div class="card" style="margin-top:12px"><h2>学年ごとのクリア（2回連続正解でクリア）</h2><div id="masteryBars"></div><div class="allg"><div class="ag-h"><span>全体仕上がりゲージ</span><b id="allP">0%</b></div><div class="ag-bar"><i id="allFill"></i></div><div class="ag-s" id="allN"></div></div></div>
-  <div class="card hidden" id="rankCard"><h2>語彙力ランキング</h2><div class="mylevel" id="myLevel"></div><div id="rankLadder"></div></div>
+  <div class="card" id="rankCard"><h2>語彙力ランキング</h2><div class="mylevel" id="myLevel"></div><div id="rankLadder"></div></div>
   <button class="btn" id="jitsuBtn" style="margin-top:6px">実力テスト50問チャレンジ！</button>
 </div>
 
@@ -172,7 +173,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
     <div class="lvl" id="rLevel"></div>
     <div style="text-align:center;font-size:13px;color:#475569;margin-bottom:10px" id="rLevelSub"></div>
     <div id="rBars"></div>
-    <p class="note">判定：正答率90%以上だった学年のうち、いちばん上の学年（各学年8〜9問）。★は50問全体の正答率（90%以上★★★、80%以上★★）。</p>
+    <p class="note">判定（各学年8〜9問）：その級の学年が80%以上、1つ下の学年が90%以上、それより下の学年が100%で、その級をクリア。クリアした級のうち、いちばん上がレベル。1回目の合格は「1次クリア」、同じ学年で2回合格すると「認定」。ランクを保つ基準は10%ゆるく（その級70%・1つ下80%・それ以下90%）、届かないときは1つだけ下がります。★は50問全体の正答率（90%以上★★★、80%以上★★）。</p>
   </div>
   <div class="card" id="rWrongCard"><h2>まちがえた語</h2><div id="rWrong"></div></div>
   <button class="btn" id="againBtn">もう一度</button>
@@ -1384,6 +1385,156 @@ const RAW = `
 6B|偏屈|へんくつ|性質がねじけていて、素直でないこと
 6B|度量|どりょう|人を受け入れる、心の広さ
 6B|木漏れ日|こもれび|木の葉の間から、もれてくる日の光
+3A|意図|いと|ねらい。しようと思っていること
+3A|観点|かんてん|ものを見るときの立場や見方
+3A|過剰|かじょう|必要以上に多すぎること
+3A|鑑賞|かんしょう|作品などを味わって楽しむこと
+3A|起源|きげん|ものごとのはじまり
+3A|検討|けんとう|いろいろな面からよく考えること
+3A|言及|げんきゅう|ある話題について、ふれて話すこと
+3A|誇張|こちょう|実際よりも大げさに言うこと
+3A|根底|こんてい|ものごとの根本。土台
+3A|固有|こゆう|そのものだけにあること
+3A|故意|こい|わざとすること
+3A|周知|しゅうち|みんなに知れわたっていること
+3A|実用的|じつようてき|実際に使えて、役に立つようす
+3A|創造的|そうぞうてき|新しいものを生み出すようす
+3A|錯覚|さっかく|見まちがい。思いちがい
+3A|一般化|いっぱんか|一部のことを、全体にあてはまることにすること
+3A|カテゴリー|かてごりー|仲間ごとに分けたグループ。分類
+3A|パターン|ぱたーん|きまった型。きまったやり方
+3A|論理|ろんり|考えや話の筋道
+3A|明瞭|めいりょう|はっきりしていて、よくわかるようす
+3A|膨大|ぼうだい|とても多い。とても大きい
+3A|微細な|びさいな|とてもこまかいようす
+3A|理論|りろん|ものごとを筋道立てて説明したもの
+4A|感受性|かんじゅせい|ものごとを深く感じ取る力
+4A|契機|けいき|ものごとが変わる、きっかけ
+4A|構成|こうせい|いくつかの部分を組み立てること
+4A|趣旨|しゅし|言いたいことの中心となるねらい
+4A|受容|じゅよう|相手の考えなどを受け入れること
+4A|受動的|じゅどうてき|ほかから働きかけられて動くようす
+4A|能動的|のうどうてき|自分から進んで働きかけるようす
+4A|自我|じが|「自分」という意識
+4A|制約|せいやく|条件をつけて、自由にさせないこと
+4A|先入観|せんにゅうかん|前から持っている、かたよった考え
+4A|端的|たんてき|ずばりと、要点だけを言うようす
+4A|秩序|ちつじょ|ものごとの正しい順序やまとまり
+4A|典型|てんけい|同じ仲間の中で、いちばんよい見本となるもの
+4A|保証|ほしょう|まちがいがないと、責任をもって約束すること
+4A|本能|ほんのう|生まれつき持っている性質や行動
+4A|理性|りせい|感情におぼれず、筋道を立てて考える力
+5A|観念|かんねん|心の中にいだく、一つの考え
+5A|既成|きせい|すでに出来上がっていること
+5A|幻想|げんそう|現実にはありえない、夢のような想像
+5A|滑稽|こっけい|おかしくて、わらってしまうようす
+5A|社会性|しゃかいせい|人とかかわりながら生きていく性質や力
+5A|身体感覚|しんたいかんかく|頭だけでなく、体で実際に感じとること
+5A|真理|しんり|いつでもどこでも変わらない正しいこと
+5A|自発|じはつ|人に言われず、自分から進んですること
+5A|代償|だいしょう|何かを得るためにはらう犠牲やつぐない
+5A|不断|ふだん|とぎれることなく続くこと
+5A|次元|じげん|ものごとを考えるときの立場やレベル
+5A|錯誤|さくご|考えと事実がくいちがうこと。まちがい
+5A|不可避|ふかひ|さけることができないこと
+5A|変貌|へんぼう|すがたや様子が大きく変わること
+5A|拘束|こうそく|自由にさせず、しばりつけること
+5A|類型|るいけい|共通する特ちょうでまとめた型
+5A|思索|しさく|筋道を立てて深く考えること
+5A|欠落|けつらく|あるはずのものが欠けていること
+6A|逸脱|いつだつ|決まりや本筋からはずれること
+6A|虚構|きょこう|事実ではなく、作りあげた話
+6A|具象|ぐしょう|目に見える形があること
+6A|体系|たいけい|ばらばらのものを、筋道立ててまとめたもの
+6A|喪失|そうしつ|それまであったものをなくすこと
+6A|評論|ひょうろん|ものごとのよい悪いを論じること
+6A|氾濫|はんらん|水があふれること。ものが多すぎてあふれること
+6A|刹那|せつな|ほんの一瞬
+6A|超越|ちょうえつ|ふつうの範囲をはるかにこえること
+6A|淘汰|とうた|不要なものや弱いものが取りのぞかれること
+6A|洞察|どうさつ|ものごとの本質を見ぬくこと
+6A|範疇|はんちゅう|同じ仲間として分けられた範囲
+2B|おどける|おどける|わざとふざけて、人を笑わせる
+2B|おろおろする|おろおろする|どうしてよいかわからず、うろうろする
+2B|おどおどする|おどおどする|こわくて、落ち着かないようす
+2B|照れる|てれる|はずかしがる
+2B|孤独|こどく|ひとりぼっちで、さみしいこと
+2B|好意|こうい|好きだと思う気持ち
+2B|せっかち|せっかち|急ぎすぎて、落ち着きがないようす
+2B|むなしい|むなしい|中身がなくて、気が抜けたようなさみしさ
+2B|リラックス|りらっくす|力をぬいて、のんびりすること
+2B|ぽかんとする|ぽかんとする|ぼんやりして、口をあけているようす
+2B|もじもじする|もじもじする|はずかしくて、落ち着かないようす
+2B|おそるおそる|おそるおそる|こわがりながら、ゆっくり
+3B|あきれる|あきれる|あまりのことに、あっけにとられる
+3B|あざ笑う|あざわらう|ばかにして笑う
+3B|哀れむ|あわれむ|かわいそうに思う
+3B|一心に|いっしんに|ひとつのことに、心を集中して
+3B|いてもたってもいられない|いてもたってもいられない|心配などで、じっとしていられない
+3B|うんざりする|うんざりする|同じことのくり返しで、いやになる
+3B|うろたえる|うろたえる|思いがけないことで、あわてる
+3B|敬う|うやまう|えらい人として、大切にあつかう
+3B|おおらか|おおらか|ゆったりして、こまかいことを気にしない
+3B|思い直す|おもいなおす|考えをあらためる
+3B|思い上がる|おもいあがる|自分をえらいと思って、いい気になる
+3B|気さく|きさく|えんりょがなく、だれとでも親しくなれる
+3B|きずな|きずな|人と人との、心のつながり
+3B|見苦しい|みぐるしい|見ていて、みっともない
+3B|まんざらでもない|まんざらでもない|悪くない。むしろうれしい
+3B|わずらわしい|わずらわしい|めんどうで、いやになる
+3B|割り切る|わりきる|しかたがないと、きっぱり考えをきめる
+3B|突き放す|つきはなす|冷たく、そばからはなして見捨てる
+3B|顔をしかめる|かおをしかめる|いやなことがあって、顔をゆがめる
+3B|肩をすぼめる|かたをすぼめる|いやなことがあって、肩を小さく縮める
+3B|心が痛む|こころがいたむ|悲しさやつらさを感じる
+3B|渋い顔をする|しぶいかおをする|不満そうな顔つきをする
+3B|なげく|なげく|ひどく悲しんで、ため息をつく
+3B|臆病|おくびょう|ちょっとしたことにも、こわがるようす
+3B|気もそぞろ|きもそぞろ|ほかのことが気になって、落ち着かない
+4B|あぜんとする|あぜんとする|おどろいて、声も出ない
+4B|あざける|あざける|ばかにして、笑いものにする
+4B|いたましい|いたましい|見ていて、胸が痛くなるほど気の毒だ
+4B|いぶかる|いぶかる|あやしいと思って、疑う
+4B|いやしい|いやしい|品がなく、みすぼらしい
+4B|うかつ|うかつ|注意が足りず、ぼんやりしているようす
+4B|うしろめたい|うしろめたい|悪いことをしたと思い、気がとがめる
+4B|うらめしい|うらめしい|思いどおりにならず、相手をうらみたくなる
+4B|こだわる|こだわる|小さなことを気にして、とらわれる
+4B|軽蔑|けいべつ|人を見下して、ばかにすること
+4B|神経質|しんけいしつ|小さなことまで気にするようす
+4B|几帳面|きちょうめん|きちんとして、ていねいなようす
+4B|罪悪感|ざいあくかん|悪いことをしたという気持ち
+4B|しりごみする|しりごみする|こわくなって、ためらう
+4B|称賛|しょうさん|すばらしいと、ほめたたえること
+4B|充実感|じゅうじつかん|やりきって、満たされた気持ち
+4B|じーんとする|じーんとする|感動して、胸がいっぱいになる
+4B|デリケート|でりけーと|ちょっとしたことにも敏感で、傷つきやすいようす
+4B|ひっかかる|ひっかかる|心にとまって、気になる
+4B|ひがむ|ひがむ|自分だけ損をしていると、いじけて考える
+4B|控え目|ひかえめ|でしゃばらず、おとなしいようす
+4B|ふくれっ面|ふくれっつら|不満で、ほおをふくらませた顔
+4B|むっつり|むっつり|だまりこんで、不機嫌そうなようす
+4B|やましい|やましい|後ろめたくて、気がひける
+4B|やり場のない|やりばのない|気持ちをぶつける相手や場所がない
+4B|平静|へいせい|落ち着いて、変わりないようす
+5B|いきどおる|いきどおる|はげしく腹を立てる
+5B|いたいけだ|いたいけだ|おさなくて、かわいらしい
+5B|けなげだ|けなげだ|弱い者が、一生けんめいがんばるようす
+5B|現金だ|げんきんだ|得か損かで、すぐ態度を変えるようす
+5B|したたかだ|したたかだ|強くたくましく、したたかに生きるようす
+5B|圧倒される|あっとうされる|相手の勢いに、おされてしまう
+5B|繊細|せんさい|感じ方がこまやかで、傷つきやすいようす
+5B|大胆|だいたん|おそれず、思いきったことをするようす
+5B|妥協|だきょう|おたがいにゆずって、まとめること
+5B|同調|どうちょう|ほかの人の意見や行動に合わせること
+5B|軟弱|なんじゃく|弱々しくて、力強さがないようす
+5B|皮肉|ひにく|遠回しに、意地悪く言うこと
+5B|冷酷|れいこく|思いやりがなく、冷たいようす
+6B|断固とした|だんことした|かたく決心して、ゆずらないようす
+6B|躊躇する|ちゅうちょする|どうしようかと、ためらう
+6B|苦々しい|にがにがしい|不愉快で、いまいましい
+6B|柔和|にゅうわ|やさしく、おだやかなようす
+6B|かたすかしをくう|かたすかしをくう|はりきったのに、相手にかわされて拍子ぬけする
 `;
 
 function bigrams(t){ t=t.replace(/[、。・「」]/g,""); const s=new Set(); for(let i=0;i<t.length-1;i++) s.add(t.slice(i,i+2)); return s; }
@@ -1410,7 +1561,7 @@ try{ prog=JSON.parse(localStorage.getItem(PK)||"{}"); }catch(e){ prog={}; }
 function saveProg(){ try{ localStorage.setItem(PK,JSON.stringify(prog)); }catch(e){} }
 function markRight(k){
   logDay(k,true);
-  if(!jitsu && st.mode>0 && st.mode<=7) prog[k]=(prog[k]||0)+1; /* クリアは7秒以内モードの連続正解（マイペース・実力テストは対象外） */
+  if(!jitsu && !weakMode && st.mode>0 && st.mode<=7) prog[k]=(prog[k]||0)+1; /* クリアは「2セット連続」の正解（7秒以内モード）。マイペース・実力テスト・マイ単語テスト（まちがえたあとの解きなおし）は数えない。まちがえたら0に戻る */
   if(weak[k]){ weak[k].streak=(weak[k].streak||0)+1; if(weak[k].streak>=3) delete weak[k]; }
 }
 function markWrong(k){
@@ -1510,10 +1661,10 @@ async function makeReport(){
     if(hidden){ x.fillStyle="#64748b"; x.font="28px "+F; x.textAlign="center"; x.fillText(`ほか ${hidden}回`,W/2,y+30); x.textAlign="left"; y+=60; }
   }
   if(lv){
-    const top=lv.top||0, k=lv.pct>=90?3:lv.pct>=80?2:1; y+=14;
+    const I=lvInfo(lv), top=I.cert||I.pend, k=I.k, lab=I.cert?"認定":"1次クリア"; y+=14;
     rr(P,y,W-P*2,170,28,"#ec4899");
     x.fillStyle="#fff"; x.textAlign="center"; x.font="30px "+F; x.fillText("あなたは 今",W/2,y+56);
-    x.font="60px "+F; x.fillText(top?`語彙力${RANK_NAME[top]}（${LV_NAME[top]}） ${"★".repeat(k)}`:`語彙力${RANK_NAME[1]}の手前`,W/2,y+130);
+    x.font="52px "+F; x.fillText(top?`語彙力${RANK_NAME[top]}（${LV_NAME[top]}）${lab} ${"★".repeat(k)}`:`語彙力${RANK_NAME[1]}の手前`,W/2,y+130);
     y+=190;
   }
   const out=document.createElement("canvas"); out.width=W; out.height=y+30; const ox=out.getContext("2d"); ox.fillStyle="#f0f9ff"; ox.fillRect(0,0,W,out.height); ox.drawImage(c,0,0); return out;
@@ -1549,19 +1700,22 @@ $("#rptSave").onclick=()=>{
 };
 
 /* ---- 今のレベル表示 ---- */
-const LK="goi_level_v2";
+const LK="goi_level_v3";
 const RANK_NAME=["","5級","4級","3級","2級","準1級","1級"];
+function lvInfo(o){ const st=(o&&o.st)||{}; let cert=0; for(let l=1;l<=6;l++) if(st[l]>=2) cert=l; let pend=0; for(let l=cert+1;l<=6;l++) if(st[l]===1) pend=l; const k=(o&&o.pct>=90)?3:(o&&o.pct>=80)?2:1; return {cert,pend,k,top:o?o.top||0:0}; }
 function showMyLevel(){
   let o=null; try{ o=JSON.parse(localStorage.getItem(LK)||"null"); }catch(e){}
   const card=$("#rankCard");
-  if(!o){ card.classList.add("hidden"); return; }
   card.classList.remove("hidden");
-  const top=o.top||0, k=o.pct>=90?3:o.pct>=80?2:1;
-  $("#myLevel").innerHTML = top
-    ? `あなたは 今 <b>語彙力${RANK_NAME[top]}（${LV_NAME[top]}）</b>　<span class="st">${"★".repeat(k)}</span>`
+  const I=lvInfo(o), cert=I.cert, pend=I.pend, k=I.k, me=cert||pend;
+  let t = cert ? `あなたは 今 <b>語彙力${RANK_NAME[cert]}（${LV_NAME[cert]}）認定</b>　<span class="st">${"★".repeat(k)}</span>`
+    : pend ? `あなたは 今 <b>語彙力${RANK_NAME[pend]}（${LV_NAME[pend]}）1次クリア</b>　<span class="st">${"★".repeat(k)}</span>`
     : `あなたは 今 <b>語彙力${RANK_NAME[1]}の手前</b>`;
+  if(pend) t+=`<div style="font-size:13px;color:#ec4899;font-weight:bold;margin-top:4px">${cert?`${RANK_NAME[pend]}（${LV_NAME[pend]}）は1次クリア。`:""}もう一度80%以上で認定！</div>`;
+  $("#myLevel").innerHTML=t;
   let h="";
-  for(let lv=6;lv>=1;lv--) h+=`<div class="rk5${lv===top?" me":""}"><b>${RANK_NAME[lv]}</b><span>${LV_NAME[lv]}レベル</span>${lv===top?'<span style="margin-left:auto">← いまここ</span>':""}</div>`;
+  for(let lv=6;lv>=1;lv--){ const tag=lv===cert?"← 認定":lv===pend?"← 1次クリア":"";
+    h+=`<div class="rk5${(lv===cert||lv===pend)?" me":""}"><b>${RANK_NAME[lv]}</b><span>${LV_NAME[lv]}レベル</span>${tag?`<span style="margin-left:auto">${tag}</span>`:""}</div>`; }
   $("#rankLadder").innerHTML=h;
 }
 function renderWeakList(){
@@ -1753,18 +1907,38 @@ function renderLevel(){
   const ab={A:{n:0,c:0},B:{n:0,c:0}};
   Q.forEach(q=>{ per[q.w.lv].n++; ab[q.w.t].n++; if(q.res){ per[q.w.lv].c++; ab[q.w.t].c++; } });
   const pc=o=>o.n?Math.round(o.c/o.n*100):0;
-  let top=0; for(let lv=1;lv<=6;lv++) if(per[lv].n && pc(per[lv])>=90) top=lv;
+  /* 級のクリア条件：その級80%以上、1つ下の級90%以上、それより下は100% */
+  const okL=lv=>{ if(!per[lv].n || pc(per[lv])<80) return false; if(lv>=2 && pc(per[lv-1])<90) return false; for(let j=1;j<=lv-2;j++) if(pc(per[j])<100) return false; return true; };
+  const pass={}; let top=0; for(let lv=1;lv<=6;lv++){ pass[lv]=okL(lv); if(pass[lv]) top=lv; }
   $("#rLevel").textContent = top? `あなたは ${LV_NAME[top]}レベル` : `あなたは ${LV_NAME[1]}レベルの手前`;
-  $("#rLevelSub").textContent = top===6 ? "中3の語も90%以上正解できました。すばらしい！" :
-    top? `${LV_NAME[top]}の語で90%以上正解できました。次は ${LV_NAME[top+1]} の語がねらい目です。` : "まずは小4の語から、しっかり固めましょう。";
-  { let oshi=0; for(let lv=top+1;lv<=6;lv++){ const p0=pc(per[lv]); if(per[lv].n && p0>=80 && p0<90) oshi=lv; }
+  $("#rLevelSub").textContent = top===6 ? "中3の語80%以上、下の学年も基準クリア。すばらしい！" :
+    top? `${LV_NAME[top]}の語80%以上、下の学年も基準クリアでした。次は ${LV_NAME[top+1]} の語がねらい目です。` : "まずは小4の語を80%以上、固めましょう。";
+  { let oshi=0; for(let lv=top+1;lv<=6;lv++){ const p0=pc(per[lv]); if(per[lv].n && p0>=70 && p0<80 && (lv<2||pc(per[lv-1])>=90) && [...Array(Math.max(0,lv-2)).keys()].every(j=>pc(per[j+1])>=100)) oshi=lv; }
     if(oshi){ const el=$("#rLevelSub"), m=document.createElement("div"); m.style.cssText="margin-top:8px;font-weight:bold;color:#ec4899;font-size:16px";
-      m.textContent=`おしい！ ${LV_NAME[oshi]}の語は ${pc(per[oshi])}%。あと少しで90%でした！`; el.appendChild(m); } }
-  let h=""; for(let lv=1;lv<=6;lv++){ const o=per[lv], p=pc(o);
-    h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${p>=90?"hi":""}" style="width:${p}%"></i></span><span class="p">${p}%（${o.c}/${o.n}）</span></div>`; }
+      m.textContent=`おしい！ ${LV_NAME[oshi]}の語は ${pc(per[oshi])}%。あと少しで80%でした！`; el.appendChild(m); } }
+  let prevO=null; try{ prevO=JSON.parse(localStorage.getItem(LK)||"null"); }catch(e){}
+  const st0=(prevO&&prevO.st)||{}, st={}, up={};
+  /* ランクを保つ基準は、上がる基準より10%ゆるい（その級70%・1つ下80%・それ以下90%） */
+  const keepL=lv=>{ if(!per[lv].n || pc(per[lv])<70) return false; if(lv>=2 && pc(per[lv-1])<80) return false; for(let j=1;j<=lv-2;j++) if(pc(per[j])<90) return false; return true; };
+  let cert0=0; for(let l=1;l<=6;l++) if((st0[l]||0)>=2) cert0=l;
+  let dropped=0;
+  for(let lv=1;lv<=6;lv++){ const was=st0[lv]||0; let now=was;
+    if(per[lv].n){
+      if(pass[lv]) now=Math.min(2,was+1);
+      else if(was>=1 && keepL(lv)) now=was;
+      else if(was===2 && lv!==cert0) now=2;
+      else now=0; }
+    st[lv]=now; if(now>was) up[lv]=now; }
+  if(cert0 && st[cert0]===0){ dropped=cert0; if(cert0>1 && st[cert0-1]<2) st[cert0-1]=2; }
+  { const el=$("#rLevelSub"); const add=(txt,c)=>{ const m=document.createElement("div"); m.style.cssText="margin-top:8px;font-weight:bold;font-size:16px;color:"+c; m.textContent=txt; el.appendChild(m); };
+    for(let lv=6;lv>=1;lv--) if(up[lv]===2){ add(`🎉 ${RANK_NAME[lv]}（${LV_NAME[lv]}）を認定！ 2回目の80%以上クリアです`,"#16a34a"); break; }
+    if(dropped){ let c=0; for(let l=1;l<=6;l++) if(st[l]>=2) c=l; add(c?`ランクが1つ下がって ${RANK_NAME[c]}（${LV_NAME[c]}）になりました`:`ランクが下がりました（5級の手前）`,"#ea580c"); }
+    for(let lv=6;lv>=1;lv--) if(up[lv]===1){ add(`${RANK_NAME[lv]}（${LV_NAME[lv]}）は1次クリア！ もう一度80%以上で認定`,"#0284c7"); break; } }
+  let h=""; for(let lv=1;lv<=6;lv++){ const o=per[lv], p=pc(o), bd=up[lv]===2?" 認定":up[lv]===1?" 1次":"";
+    h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${pass[lv]?"hi":""}" style="width:${p}%"></i></span><span class="p">${p}%（${o.c}/${o.n}）<b style="color:#16a34a">${bd}</b></span></div>`; }
   h+=`<div class="lrow" style="margin-top:14px"><span class="n" style="flex:0 0 auto">A 説明文</span><span class="p" style="text-align:left">${pc(ab.A)}%（${ab.A.c}/${ab.A.n}）</span><span class="n" style="flex:0 0 auto;margin-left:10px">B 物語文</span><span class="p" style="text-align:left">${pc(ab.B)}%（${ab.B.c}/${ab.B.n}）</span></div>`;
   $("#rBars").innerHTML=h;
-  try{ localStorage.setItem(LK,JSON.stringify({top:top,pct:Math.round(correct/Math.max(1,Q.length)*100)})); }catch(e){}
+  try{ localStorage.setItem(LK,JSON.stringify({top:top,st:st,pct:Math.round(correct/Math.max(1,Q.length)*100)})); }catch(e){}
   try{ const d=dayObj(); d.jitsu={top:top}; if(d.ss&&d.ss.length){ d.ss[d.ss.length-1].r="50問チャレンジ → "+(top?LV_NAME[top]+"レベル":"小4の手前"); } saveDay(); }catch(e){}
 }
 function finish(){
