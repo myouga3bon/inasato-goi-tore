@@ -89,6 +89,17 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .lrow .b{flex:1;height:16px;background:#e0f2fe;border-radius:99px;overflow:hidden}
 .lrow .b i{display:block;height:100%;background:#38bdf8;border-radius:99px}
 .lrow .b i.hi{background:#f472b6}
+
+/* ---- 学年カラー（学年ごとにパステルの色分け）---- */
+.g1{--gc:#bfdbfe;--gb:#60a5fa}.g2{--gc:#ddd6fe;--gb:#a78bfa}.g3{--gc:#fbcfe8;--gb:#f472b6}.g4{--gc:#fed7aa;--gb:#fb923c}.g5{--gc:#fef08a;--gb:#facc15}.g6{--gc:#bbf7d0;--gb:#4ade80}
+.gbadge{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:26px;padding:0 6px;border-radius:999px;background:var(--gc);border:2px solid #7c5a3c;color:#5b4636;font-weight:bold;font-size:13px;box-sizing:border-box}
+.lrow .n.gbadge{flex:0 0 42px}
+.lrow.g1 .b i,.lrow.g2 .b i,.lrow.g3 .b i,.lrow.g4 .b i,.lrow.g5 .b i,.lrow.g6 .b i{background:var(--gb)}
+.lrow .b i.nopass{opacity:.45}
+.lrow .b{border:1.5px solid #d6c3a8;background:#fffbeb}
+.pill.on.gp{background:var(--gc);border-color:#7c5a3c;color:#5b4636;font-weight:bold}
+.rk5 .gbadge{flex:0 0 auto}
+.rk5.me .gbadge{background:var(--gc);color:#5b4636}
 .lrow .p{flex:0 0 96px;text-align:right;color:#334155;font-size:13px}
 .jcard{background:#fff0f7;border:2px solid #fbcfe8}
 .score{font-size:44px;font-weight:bold;text-align:center;color:#0369a1;margin:6px 0}
@@ -1716,7 +1727,7 @@ function showMyLevel(){
   $("#myLevel").innerHTML=t;
   let h="";
   for(let lv=6;lv>=1;lv--){ const tag=lv===cert?"← 認定":lv===pend?"← 1次クリア":"";
-    h+=`<div class="rk5${(lv===cert||lv===pend)?" me":""}"><b>${RANK_NAME[lv]}</b><span>${LV_NAME[lv]}レベル</span>${tag?`<span style="margin-left:auto">${tag}</span>`:""}</div>`; }
+    h+=`<div class="rk5 g${lv}${(lv===cert||lv===pend)?" me":""}"><span class="gbadge">${RANK_NAME[lv]}</span><span>${LV_NAME[lv]}レベル</span>${tag?`<span style="margin-left:auto">${tag}</span>`:""}</div>`; }
   $("#rankLadder").innerHTML=h;
 }
 function renderWeakList(){
@@ -1741,7 +1752,7 @@ function renderMastery(){
   let h="";
   for(let lv=1;lv<=6;lv++){
     const ws=WORDS.filter(w=>w.lv===lv), m=ws.filter(w=>(prog[w.key]||0)>=2).length, p=Math.round(m/ws.length*100);
-    h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${p>=70?"hi":""}" style="width:${p}%"></i></span><span class="p" style="white-space:nowrap;flex:0 0 96px;text-align:right">${p}%　<small>${m}/${ws.length}</small></span></div>`;
+    h+=`<div class="lrow g${lv}"><span class="n gbadge">${LV_NAME[lv]}</span><span class="b"><i style="width:${p}%"></i></span><span class="p" style="white-space:nowrap;flex:0 0 96px;text-align:right">${p}%　<small>${m}/${ws.length}</small></span></div>`;
   }
   $("#masteryBars").innerHTML=h;
   const tot=WORDS.length, cl=WORDS.filter(w=>(prog[w.key]||0)>=2).length, ap=Math.round(cl/tot*100);
@@ -1762,7 +1773,7 @@ function buildLv(){
   const g=$("#gLv"); g.innerHTML="";
   for(let i=1;i<=6;i++){
     const b=document.createElement("button");
-    b.className="pill"+(st.lvs.has(i)?" on":""); b.textContent=LV_NAME[i]; b.dataset.v=i;
+    b.className="pill gp g"+i+(st.lvs.has(i)?" on":""); b.textContent=LV_NAME[i]; b.dataset.v=i;
     b.onclick=()=>{ st.lvs.has(i)?st.lvs.delete(i):st.lvs.add(i); refresh(); };
     g.appendChild(b);
   }
@@ -1936,7 +1947,7 @@ function renderLevel(){
     if(dropped){ let c=0; for(let l=1;l<=6;l++) if(st[l]>=2) c=l; add(c?`ランクが1つ下がって ${RANK_NAME[c]}（${LV_NAME[c]}）になりました`:`ランクが下がりました（5級の手前）`,"#ea580c"); }
     for(let lv=6;lv>=1;lv--) if(up[lv]===1){ add(`${RANK_NAME[lv]}（${LV_NAME[lv]}）は1次クリア！ もう一度80%以上で認定`,"#0284c7"); break; } }
   let h=""; for(let lv=1;lv<=6;lv++){ const o=per[lv], p=pc(o), bd=up[lv]===2?" 認定":up[lv]===1?" 1次":"";
-    h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${pass[lv]?"hi":""}" style="width:${p}%"></i></span><span class="p">${p}%（${o.c}/${o.n}）<b style="color:#16a34a">${bd}</b></span></div>`; }
+    h+=`<div class="lrow g${lv}"><span class="n gbadge">${LV_NAME[lv]}</span><span class="b"><i class="${pass[lv]?"":"nopass"}" style="width:${p}%"></i></span><span class="p">${p}%（${o.c}/${o.n}）<b style="color:#16a34a">${bd}</b></span></div>`; }
   h+=`<div class="lrow" style="margin-top:14px"><span class="n" style="flex:0 0 auto">A 説明文</span><span class="p" style="text-align:left">${pc(ab.A)}%（${ab.A.c}/${ab.A.n}）</span><span class="n" style="flex:0 0 auto;margin-left:10px">B 物語文</span><span class="p" style="text-align:left">${pc(ab.B)}%（${ab.B.c}/${ab.B.n}）</span></div>`;
   $("#rBars").innerHTML=h;
   try{ localStorage.setItem(LK,JSON.stringify({top:top,st:st,pct:Math.round(correct/Math.max(1,Q.length)*100)})); }catch(e){}
