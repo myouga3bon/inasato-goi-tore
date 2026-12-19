@@ -1556,7 +1556,8 @@ let weak={};
 try{ weak=JSON.parse(localStorage.getItem(WK)||"{}"); }catch(e){ weak={}; }
 function saveWeak(){ try{ localStorage.setItem(WK,JSON.stringify(weak)); }catch(e){} }
 function weakCount(){ return Object.keys(weak).length; }
-const PK="goi_prog_v1"; let prog={};
+const PK="goi_prog_v2"; let prog={}; /* v1 → v2：クリアの記録を全員いったんリセット */
+try{ localStorage.removeItem("goi_prog_v1"); }catch(e){}
 try{ prog=JSON.parse(localStorage.getItem(PK)||"{}"); }catch(e){ prog={}; }
 function saveProg(){ try{ localStorage.setItem(PK,JSON.stringify(prog)); }catch(e){} }
 function markRight(k){
