@@ -34,7 +34,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 #rptBtn{position:absolute;top:8px;left:8px;height:34px;padding:0 14px;border-radius:17px;border:0;background:#84cc16;color:#fff;font-weight:bold;text-shadow:0 1px 1px rgba(0,0,0,.25);font:inherit;font-size:14px;cursor:pointer}
 #rpt{position:fixed;inset:0;background:rgba(7,89,133,.65);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px}
 #rpt img{max-width:100%;max-height:68vh;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.3);background:#fff}
-#rpt .rb{display:flex;gap:8px;width:100%;max-width:420px}#rpt .rb .btn{margin:0;flex:1}
+#rpt .rb{display:flex;flex-wrap:wrap;gap:8px;width:100%;max-width:420px}#rpt .rb .btn{margin:0;flex:1}
 .rk5{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border-radius:10px;background:#f0f9ff;color:#475569;font-size:14px}.rk5 b{flex:0 0 52px;color:#0369a1}.rk5.me{background:#ec4899;color:#fff;font-weight:bold}.rk5.me b{color:#fff}
 .allg{margin-top:12px;padding-top:10px;border-top:1px dashed #bae6fd}.ag-h{display:flex;justify-content:space-between;font-size:14px;color:#0369a1;font-weight:bold}.ag-h b{color:#ec4899;font-size:18px}.ag-bar{height:16px;background:#e0f2fe;border-radius:8px;overflow:hidden;margin:6px 0 3px}.ag-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dd3fc,#38bdf8 60%,#f472b6);border-radius:8px;transition:width .4s}.ag-s{font-size:12px;color:#64748b;text-align:right}
 .modal-bg{position:fixed;inset:0;background:rgba(7,89,133,.6);z-index:70;display:none;align-items:center;justify-content:center;padding:18px}.modal-bg .bx{background:#fff;border-radius:16px;padding:18px 16px;max-width:340px;width:100%;color:#075985;font-size:15px;line-height:1.7}
@@ -100,7 +100,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 <div class="wrap">
 <button class="topbtn hidden" id="topBtn">▲ トップページ</button>
 
-<div id="rpt"><img id="rptImg" alt=""><div class="rb"><button class="btn" id="rptShare">LINEに送る</button><button class="btn sub2" id="rptSave">画像を保存</button><button class="btn sub2" id="rptClose">とじる</button></div></div>
+<div id="rpt"><img id="rptImg" alt=""><div id="lineNote" style="display:none;background:#fff;color:#075985;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;max-width:420px">LINEの中のブラウザでは、画像を直接送れません。<b>画像を長押しして保存</b>するか、下の「ふだんのブラウザで開く」から開き直してください。</div><div class="rb"><button class="btn" id="rptShare">LINEに送る</button><button class="btn sub2" id="rptSave">画像を保存</button><button class="btn sub2" id="rptOpen" style="display:none">ふだんのブラウザで開く</button><button class="btn sub2" id="rptClose">とじる</button></div></div>
 <div id="iosHow"><div class="bx"><b>ホーム画面に追加</b><ol><li>画面下の <b>共有ボタン</b>（□に↑）をタップ</li><li><b>「ホーム画面に追加」</b>をタップ</li><li>右上の <b>「追加」</b>をタップ</li></ol><button class="btn" id="iosOk" style="margin:0">とじる</button></div></div>
 <div id="needMy" class="modal-bg"><div class="bx"><b>報告できません</b><p style="margin:8px 0 12px">マイ単語テストをやってから報告してね。</p><button class="btn" id="needMyGo" style="margin:0 0 8px">マイ単語テストをやる</button><button class="btn sub2" id="needMyClose" style="margin:0">とじる</button></div></div>
 <canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none"></canvas>
@@ -1518,7 +1518,12 @@ $("#rptBtn").onclick=async()=>{
   rptBlob=await new Promise(r=>c.toBlob(r,"image/png"));
   if(rptUrl) URL.revokeObjectURL(rptUrl); rptUrl=URL.createObjectURL(rptBlob);
   $("#rptImg").src=rptUrl; $("#rpt").style.display="flex";
+  const inLine=/\bLine\//i.test(navigator.userAgent);
+  $("#lineNote").style.display=inLine?"block":"none";
+  $("#rptOpen").style.display=inLine?"block":"none";
+  $("#rptShare").style.display=inLine?"none":""; $("#rptSave").style.display=inLine?"none":"";
 };
+$("#rptOpen").onclick=()=>{ const u=new URL(location.href); u.searchParams.set("openExternalBrowser","1"); location.href=u.toString(); };
 $("#needMyClose").onclick=()=>{ $("#needMy").style.display="none"; };
 $("#needMyGo").onclick=()=>{ $("#needMy").style.display="none"; $("#weakBtn").click(); };
 $("#rptClose").onclick=()=>{ $("#rpt").style.display="none"; };
