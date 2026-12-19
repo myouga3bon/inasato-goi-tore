@@ -38,6 +38,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .rk5{display:flex;align-items:center;gap:8px;padding:6px 10px;margin:4px 0;border-radius:10px;background:#f0f9ff;color:#475569;font-size:14px}.rk5 b{flex:0 0 52px;color:#0369a1}.rk5.me{background:#ec4899;color:#fff;font-weight:bold}.rk5.me b{color:#fff}
 .allg{margin-top:12px;padding-top:10px;border-top:1px dashed #bae6fd}.ag-h{display:flex;justify-content:space-between;font-size:14px;color:#0369a1;font-weight:bold}.ag-h b{color:#ec4899;font-size:18px}.ag-bar{height:16px;background:#e0f2fe;border-radius:8px;overflow:hidden;margin:6px 0 3px}.ag-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7dd3fc,#38bdf8 60%,#f472b6);border-radius:8px;transition:width .4s}.ag-s{font-size:12px;color:#64748b;text-align:right}
 .modal-bg{position:fixed;inset:0;background:rgba(7,89,133,.6);z-index:70;display:none;align-items:center;justify-content:center;padding:18px}.modal-bg .bx{background:#fff;border-radius:16px;padding:18px 16px;max-width:340px;width:100%;color:#075985;font-size:15px;line-height:1.7}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(236,72,153,.6)}50%{box-shadow:0 0 0 12px rgba(236,72,153,0)}}#installBtn.pulse{animation:pls 1.2s infinite}
 #iosHow{position:fixed;inset:0;background:rgba(7,89,133,.6);z-index:70;display:none;align-items:center;justify-content:center;padding:18px}#iosHow .bx{background:#fff;border-radius:16px;padding:18px 16px;max-width:340px;width:100%;color:#075985;font-size:15px;line-height:1.8}#iosHow ol{margin:8px 0 12px;padding-left:22px}
 #sndBtn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:17px;line-height:1;cursor:pointer;padding:0}
 .hero h1{margin:2px 0 0;font-size:26px;color:#fff;letter-spacing:2px;font-weight:normal;text-shadow:0 0 1px #fff}
@@ -171,7 +172,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
     <div class="lvl" id="rLevel"></div>
     <div style="text-align:center;font-size:13px;color:#475569;margin-bottom:10px" id="rLevelSub"></div>
     <div id="rBars"></div>
-    <p class="note">判定：正答率70%以上だった学年のうち、いちばん上の学年（各学年8〜9問）。</p>
+    <p class="note">判定：正答率90%以上だった学年のうち、いちばん上の学年（各学年8〜9問）。★は50問全体の正答率（90%以上★★★、80%以上★★）。</p>
   </div>
   <div class="card" id="rWrongCard"><h2>まちがえた語</h2><div id="rWrong"></div></div>
   <button class="btn" id="againBtn">もう一度</button>
@@ -1424,16 +1425,22 @@ function markWrong(k){
   const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   const iosSafari=ios&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|Line\//.test(ua);
-  function upd(){ btn.style.display=(!standalone()&&(dp||iosSafari))?"block":"none"; }
+  const inLine=/\bLine\//i.test(ua), wantInst=/[?&]install=1/.test(location.search);
+  function upd(){
+    btn.style.display=(!standalone()&&(dp||iosSafari||inLine))?"block":"none";
+    if(wantInst&&!inLine) btn.classList.add("pulse");
+  }
   window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); dp=e; upd(); });
   window.addEventListener("appinstalled",()=>{ dp=null; btn.style.display="none"; });
   btn.onclick=async()=>{
+    if(inLine){ const u=new URL(location.href); u.searchParams.set("openExternalBrowser","1"); u.searchParams.set("install","1"); location.href=u.toString(); return; }
     if(dp){ dp.prompt(); try{ const r=await dp.userChoice; if(r.outcome==="accepted"){ dp=null; btn.style.display="none"; } }catch(e){} }
     else if(iosSafari){ $("#iosHow").style.display="flex"; }
   };
   $("#iosOk").onclick=()=>{ $("#iosHow").style.display="none"; };
   try{ matchMedia("(display-mode: standalone)").addEventListener("change",upd); }catch(e){}
   upd();
+  if(wantInst&&iosSafari&&!standalone()) setTimeout(()=>{ $("#iosHow").style.display="flex"; },500);
 })();
 
 /* ---- きょうの記録と報告画像 ---- */
@@ -1542,7 +1549,7 @@ $("#rptSave").onclick=()=>{
 };
 
 /* ---- 今のレベル表示 ---- */
-const LK="goi_level_v1";
+const LK="goi_level_v2";
 const RANK_NAME=["","5級","4級","3級","2級","準1級","1級"];
 function showMyLevel(){
   let o=null; try{ o=JSON.parse(localStorage.getItem(LK)||"null"); }catch(e){}
@@ -1746,15 +1753,18 @@ function renderLevel(){
   const ab={A:{n:0,c:0},B:{n:0,c:0}};
   Q.forEach(q=>{ per[q.w.lv].n++; ab[q.w.t].n++; if(q.res){ per[q.w.lv].c++; ab[q.w.t].c++; } });
   const pc=o=>o.n?Math.round(o.c/o.n*100):0;
-  let top=0; for(let lv=1;lv<=6;lv++) if(per[lv].n && pc(per[lv])>=70) top=lv;
+  let top=0; for(let lv=1;lv<=6;lv++) if(per[lv].n && pc(per[lv])>=90) top=lv;
   $("#rLevel").textContent = top? `あなたは ${LV_NAME[top]}レベル` : `あなたは ${LV_NAME[1]}レベルの手前`;
-  $("#rLevelSub").textContent = top===6 ? "中3の語も70%以上正解できました。すばらしい！" :
-    top? `${LV_NAME[top]}の語で70%以上正解できました。次は ${LV_NAME[top+1]} の語がねらい目です。` : "まずは小4の語から、しっかり固めましょう。";
+  $("#rLevelSub").textContent = top===6 ? "中3の語も90%以上正解できました。すばらしい！" :
+    top? `${LV_NAME[top]}の語で90%以上正解できました。次は ${LV_NAME[top+1]} の語がねらい目です。` : "まずは小4の語から、しっかり固めましょう。";
+  { let oshi=0; for(let lv=top+1;lv<=6;lv++){ const p0=pc(per[lv]); if(per[lv].n && p0>=80 && p0<90) oshi=lv; }
+    if(oshi){ const el=$("#rLevelSub"), m=document.createElement("div"); m.style.cssText="margin-top:8px;font-weight:bold;color:#ec4899;font-size:16px";
+      m.textContent=`おしい！ ${LV_NAME[oshi]}の語は ${pc(per[oshi])}%。あと少しで90%でした！`; el.appendChild(m); } }
   let h=""; for(let lv=1;lv<=6;lv++){ const o=per[lv], p=pc(o);
-    h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${p>=70?"hi":""}" style="width:${p}%"></i></span><span class="p">${p}%（${o.c}/${o.n}）</span></div>`; }
+    h+=`<div class="lrow"><span class="n">${LV_NAME[lv]}</span><span class="b"><i class="${p>=90?"hi":""}" style="width:${p}%"></i></span><span class="p">${p}%（${o.c}/${o.n}）</span></div>`; }
   h+=`<div class="lrow" style="margin-top:14px"><span class="n" style="flex:0 0 auto">A 説明文</span><span class="p" style="text-align:left">${pc(ab.A)}%（${ab.A.c}/${ab.A.n}）</span><span class="n" style="flex:0 0 auto;margin-left:10px">B 物語文</span><span class="p" style="text-align:left">${pc(ab.B)}%（${ab.B.c}/${ab.B.n}）</span></div>`;
   $("#rBars").innerHTML=h;
-  try{ localStorage.setItem(LK,JSON.stringify({top:top,pct:top?pc(per[top]):0})); }catch(e){}
+  try{ localStorage.setItem(LK,JSON.stringify({top:top,pct:Math.round(correct/Math.max(1,Q.length)*100)})); }catch(e){}
   try{ const d=dayObj(); d.jitsu={top:top}; if(d.ss&&d.ss.length){ d.ss[d.ss.length-1].r="50問チャレンジ → "+(top?LV_NAME[top]+"レベル":"小4の手前"); } saveDay(); }catch(e){}
 }
 function finish(){
