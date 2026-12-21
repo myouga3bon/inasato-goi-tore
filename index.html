@@ -116,6 +116,8 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 
 <div id="rpt"><img id="rptImg" alt=""><div id="lineNote" style="display:none;background:#fff;color:#075985;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;max-width:420px">LINEの中のブラウザでは、画像を直接送れません。<b>画像を長押しして保存</b>するか、下の「ふだんのブラウザで開く」から開き直してください。</div><div class="rb"><button class="btn" id="rptShare">LINEに送る</button><button class="btn sub2" id="rptSave">画像を保存</button><button class="btn sub2" id="rptOpen" style="display:none">ふだんのブラウザで開く</button><button class="btn sub2" id="rptClose">とじる</button></div></div>
 <div id="iosHow"><div class="bx"><b>ホーム画面に追加</b><ol><li>画面下の <svg viewBox="0 0 24 30" width="30" height="36" style="vertical-align:middle;margin:0 2px" aria-label="共有ボタン"><rect x="1" y="1" width="22" height="28" rx="5" fill="#eef6ff" stroke="#e5e7eb"/><path d="M12 19V5M7 9.5L12 4.5l5 5" fill="none" stroke="#0a84ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13H6.5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 6.5 25h11a1.5 1.5 0 0 0 1.5-1.5v-9a1.5 1.5 0 0 0-1.5-1.5H16" fill="none" stroke="#0a84ff" stroke-width="2.2" stroke-linecap="round"/></svg> を<b>タップして下にスクロールして、「ホーム画面に追加」をタップ</b></li><li>右上の <b>「追加」</b>をタップ</li></ol><button class="btn" id="iosOk" style="margin:0">とじる</button></div></div>
+<div id="kQuit" class="modal-bg"><div class="bx"><b>検定をやめますか？</b><p style="margin:8px 0 12px">キャンセル３回で級が一つ下がります</p><button class="btn" id="kQuitNo" style="margin:0 0 8px">つづける</button><button class="btn sub2" id="kQuitYes" style="margin:0">やめる</button></div></div>
+<div id="kNote" class="modal-bg"><div class="bx"><b id="kNoteT"></b><p id="kNoteP" style="margin:8px 0 12px"></p><button class="btn" id="kNoteOk" style="margin:0">とじる</button></div></div>
 <div id="kMenu" class="modal-bg"><div class="bx" style="text-align:left;max-height:90vh;overflow:auto"><b style="display:block;text-align:center;font-size:18px">語彙力検定</b><div id="kList"></div><button class="btn sub2" id="kClose" style="margin:8px 0 0">とじる</button></div></div>
 <div id="needMy" class="modal-bg"><div class="bx"><b>報告できません</b><p style="margin:8px 0 12px">マイ単語テストをやってから報告してね。</p><button class="btn" id="needMyGo" style="margin:0 0 8px">マイ単語テストをやる</button><button class="btn sub2" id="needMyClose" style="margin:0">とじる</button></div></div>
 <canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none"></canvas>
@@ -1768,7 +1770,7 @@ function drawRankChart(){
   H.forEach((o,i)=>{ const r=o.r||0, x=4+i*st, h=Math.max(3,h0/6*r);
     inner+=`<div class="g${r||1}" style="position:absolute;left:${x}px;top:${h0-h+16}px;width:${bw}px;height:${h}px;background:var(--gb);border-radius:3px 3px 0 0;${o.c?"":"opacity:.55"}"></div>`;
     if(i%5===0||i===N-1) inner+=`<div style="position:absolute;left:${x-14}px;top:${h0+20}px;width:${bw+28}px;text-align:center;font-size:9px;color:#075985">${o.d}</div>`;
-    if(r>mx||(i===N-1&&r)){ if(r>mx) mx=r; inner+=`<div class="g${r}" style="position:absolute;left:${x-14}px;top:${h0-h-6}px;width:${bw+28}px;text-align:center"><span class="gbadge" style="min-width:28px;height:15px;font-size:9px;padding:0 2px;white-space:nowrap">${RANK_NAME[r]}</span></div>`; } });
+    if(r>mx||(i===N-1&&r)){ if(r>mx) mx=r; inner+=`<div class="g${r}" style="position:absolute;left:${x-14}px;top:${h0-h-6+16}px;width:${bw+28}px;text-align:center"><span class="gbadge" style="min-width:28px;height:15px;font-size:9px;padding:0 2px;white-space:nowrap">${RANK_NAME[r]}</span></div>`; } });
   if(N) inner+=`<div style="position:absolute;left:${4+(N-1)*st-14}px;top:${h0+32}px;width:${bw+28}px;text-align:center;font-size:9px;color:#ec4899;font-weight:bold">▲いま</div>`;
   else inner+=`<div style="position:absolute;left:0;top:${h0/2+8}px;width:100%;text-align:center;font-size:12px;color:#94a3b8"><span style="background:#fff;padding:0 6px">語彙力検定を受けると、ここに記録が出ます</span></div>`;
   inner+=`</div>`;
@@ -1881,9 +1883,36 @@ function kenteiWords(lv){
 }
 let kLv=1, kStage=1;
 function loadK(){ let o=null; try{ o=JSON.parse(localStorage.getItem(LK)||"null"); }catch(e){} o=o||{}; o.st=o.st||{}; return o; }
-function startKentei(lv,stage){ kLv=lv; kStage=stage; jitsu=true; weakMode=false; $("#kMenu").style.display="none"; startQuiz(kenteiWords(lv),{count:50}); }
+const KP="goi_kprog_v1";
+const KC="goi_kcount_v1", KMAX=3;
+function kUsed(){ try{ const o=JSON.parse(localStorage.getItem(KC)||"null"); return (o&&o.d===todayKey())?o.n:0; }catch(e){ return 0; } }
+function startKentei(lv,stage){
+  if(kUsed()>=KMAX){ goHome(); openKMenu(); return; }
+  try{ localStorage.setItem(KC,JSON.stringify({d:todayKey(),n:kUsed()+1})); }catch(e){}
+  kLv=lv; kStage=stage; jitsu=true; weakMode=false; $("#kMenu").style.display="none"; try{ localStorage.setItem(KP,"1"); }catch(e){} startQuiz(kenteiWords(lv),{count:50}); }
+function pushHist(K){ try{ const I=lvInfo({st:K.st}); const nw=new Date(); const hh=loadHist(); hh.push({d:(nw.getMonth()+1)+"/"+nw.getDate(), r:I.cert||I.pend||0, c:I.cert?1:0}); localStorage.setItem(HK,JSON.stringify(hh.slice(-200))); }catch(e){} }
+function applyCancel(){
+  /* 検定をとちゅうでやめた：3回ごとに1級さがる */
+  const K=loadK(); K.cancel=(K.cancel||0)+1; let msg=`検定をとちゅうでやめました（キャンセル ${K.cancel}/3）`;
+  if(K.cancel>=3){
+    K.cancel=0; const I=lvInfo({st:K.st});
+    if(I.cert){ K.st[I.cert]=0; for(let l=I.cert+1;l<=6;l++) if(K.st[l]===1) K.st[l]=0; }
+    else if(I.pend){ K.st[I.pend]=0; }
+    const N=lvInfo({st:K.st}), top=N.cert||N.pend;
+    msg=(I.cert||I.pend)?`キャンセルが3回になったので、ランクが1つ下がりました。いまは${top?`${RANK_NAME[top]}（${LV_NAME[top]}）${N.cert?"合格":"1次合格"}`:`${RANK_NAME[1]}の手前`}です。`:"キャンセルが3回になりました。（下がるランクはありません）";
+    pushHist(K);
+  }
+  try{ localStorage.setItem(LK,JSON.stringify({st:K.st,pct:K.pct||0,cancel:K.cancel})); }catch(e){}
+  try{ localStorage.removeItem(KP); }catch(e){}
+  return msg;
+}
+function showKNote(t,m){ $("#kNoteT").textContent=t; $("#kNoteP").textContent=m; $("#kNote").style.display="flex"; }
+$("#kNoteOk").onclick=()=>{ $("#kNote").style.display="none"; };
+$("#kQuitNo").onclick=()=>{ $("#kQuit").style.display="none"; };
+$("#kQuitYes").onclick=()=>{ $("#kQuit").style.display="none"; const m=applyCancel(); goHome(); showMyLevel(); showKNote("検定をやめました",m); };
+try{ if(localStorage.getItem(KP)){ const m=applyCancel(); setTimeout(()=>{ showMyLevel(); showKNote("検定がとちゅうで終わっていました",m); },300); } }catch(e){}
 function openKMenu(){
-  const K=loadK(); const p=l=>K.st[l]||0; let h="";
+  const K=loadK(); const p=l=>K.st[l]||0; const left=KMAX-kUsed(); let h=`<div style="text-align:center;font-size:13px;font-weight:bold;color:${left>0?"#0369a1":"#ea580c"};margin:2px 0 6px">${left>0?`きょうの検定 あと${left}回`:"きょうは3回受けました。また明日！"}</div>`;
   for(let lv=1;lv<=6;lv++){
     const open=lv===1||p(lv-1)===2;
     let stt, btn="";
@@ -1891,8 +1920,10 @@ function openKMenu(){
     else if(!open) stt=`<span class="ks lk">🔒 ${RANK_NAME[lv-1]}に合格すると受けられます</span>`;
     else if(p(lv)===1){ stt=`<span class="ks p1">1次合格</span>`; btn=`<button class="kb" data-lv="${lv}" data-st="2">2次を受ける（9割）</button>`; }
     else { stt=`<span class="ks"></span>`; btn=`<button class="kb" data-lv="${lv}" data-st="1">1次を受ける（8割）</button>`; }
+    if(left<=0) btn="";
     h+=`<div class="krow g${lv}"><span class="gbadge">${RANK_NAME[lv]}</span><span class="kn">${LV_NAME[lv]}</span>${stt}${btn}</div>`;
   }
+  if(K.cancel>0) h+=`<div style="font-size:11px;color:#94a3b8;margin-top:4px">とちゅうでやめた回数 ${K.cancel}/3（3回でランクが1つ下がります）</div>`;
   $("#kList").innerHTML=h; $("#kMenu").style.display="flex";
 }
 $("#kList").onclick=e=>{ const b=e.target.closest(".kb"); if(b) startKentei(+b.dataset.lv,+b.dataset.st); };
@@ -1949,14 +1980,6 @@ function answer(i){
   btns.forEach(b=>b.disabled=true);
   q.res=(i===q.pos);
   const fb=$("#fb");
-  if(jitsu){
-    if(i>=0) btns[i].classList.add("sel"); else { fb.textContent="時間切れ"; fb.classList.add("ng"); }
-    if(q.res){ markRight(q.w.key); correct++; }
-    else{ wrongList.push(q.w); markWrong(q.w.key); }
-    saveWeak(); saveProg();
-    const my=idx; autoT=setTimeout(()=>{ if(my===idx && jitsu && !$("#quiz").classList.contains("hidden")) nextQ(); }, i<0?700:350);
-    return;
-  }
   btns[q.pos].classList.add("ok");
   if(i===q.pos){
     correct++; fb.textContent="せいかい！"; fb.classList.add("ok"); sfxOk();
@@ -1996,7 +2019,7 @@ function renderLevel(){
   let h=`<div class="lrow g${kLv}"><span class="n gbadge">${RANK_NAME[kLv]}</span><span class="b"><i class="${pass?"":"nopass"}" style="width:${pct}%"></i></span><span class="p">${pct}%（${correct}/${n}）</span></div>`;
   h+=`<div class="lrow" style="margin-top:14px"><span class="n" style="flex:0 0 auto">A 説明文</span><span class="p" style="text-align:left">${pc(ab.A)}%（${ab.A.c}/${ab.A.n}）</span><span class="n" style="flex:0 0 auto;margin-left:10px">B 物語文</span><span class="p" style="text-align:left">${pc(ab.B)}%（${ab.B.c}/${ab.B.n}）</span></div>`;
   $("#rBars").innerHTML=h;
-  try{ localStorage.setItem(LK,JSON.stringify({st:K.st,pct:pct})); }catch(e){}
+  try{ localStorage.setItem(LK,JSON.stringify({st:K.st,pct:pct,cancel:K.cancel||0})); }catch(e){}
   try{ const I=lvInfo({st:K.st}); const nw=new Date(); const hh=loadHist(); hh.push({d:(nw.getMonth()+1)+"/"+nw.getDate(), r:I.cert||I.pend||0, c:I.cert?1:0}); localStorage.setItem(HK,JSON.stringify(hh.slice(-200))); }catch(e){}
   try{ const d=dayObj(); if(d.ss&&d.ss.length){ d.ss[d.ss.length-1].r=`${RANK_NAME[kLv]} ${kStage}次 → ${pass?"合格":"不合格"}`; } saveDay(); }catch(e){}
   const nx=(K.st[kLv]||0)>=2?0:((K.st[kLv]||0)===1?2:1);
@@ -2004,6 +2027,7 @@ function renderLevel(){
 }
 function finish(){
   clearInterval(timer);
+  if(jitsu){ try{ localStorage.removeItem(KP); }catch(e){} }
   if(weakMode&&!jitsu){ try{ dayObj().my=true; saveDay(); }catch(e){} }
   try{
     const d=dayObj(); d.ss=d.ss||[]; const nn=Q.length, tt=new Date();
@@ -2098,7 +2122,7 @@ $("#againBtn").onclick=()=>{ stopFx();
   else startQuiz(pool(),{count:st.count});
 };
 function goHome(){ stopFx(); clearInterval(timer); clearTimeout(autoT); $("#result").classList.add("hidden"); $("#quiz").classList.add("hidden"); $("#setup").classList.remove("hidden"); $("#topBtn").classList.add("hidden"); refresh(); }
-$("#homeBtn").onclick=goHome; $("#topBtn").onclick=goHome;
+$("#homeBtn").onclick=goHome; $("#topBtn").onclick=()=>{ if(jitsu && !$("#quiz").classList.contains("hidden")){ $("#kQuit").style.display="flex"; } else goHome(); };
 refresh();
 </script>
 </body>
