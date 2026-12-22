@@ -108,6 +108,43 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 .rl .w{font-weight:bold}
 .rl .m{color:#475569;font-size:13px}
 .weak{font-size:13px;color:#475569;margin-top:8px}
+/* ---- コンパクト版（案②） ---- */
+#setup{margin-top:-30px}
+.hero{padding:6px 10px 6px;margin-bottom:8px}
+.hero-ears{height:48px}
+.hero h1{font-size:22px;margin:0}
+.card{padding:10px 12px 8px;margin-bottom:8px}
+.card h2{margin:0 0 5px;font-size:13px}
+.cmp{padding:8px 8px 2px}
+.row{margin-bottom:5px}
+.pill{padding:2px 9px;font-size:12.5px}
+.row .lb{padding-top:3px}
+.mgauge{margin-top:6px;padding:5px 12px 4px}
+.mg-bar{height:8px!important;margin:3px 0 2px!important}
+.mg-s{font-size:9px!important}
+.lrow{margin:4px 0}
+.lrow .b{height:10px}
+.lrow .n.gbadge,.gbadge{height:20px;font-size:12px;min-width:36px}
+.lrow .n.gbadge{flex:0 0 36px}
+.allg{margin-top:6px;padding-top:6px}
+.ag-bar{height:9px!important;margin:3px 0 1px!important}
+.ag-h b{font-size:15px}
+.mylevel{margin:4px 0 0;padding:6px 8px;font-size:13px}.mylevel b{font-size:15px}
+#poolInfo{margin:4px 0 0}
+#jitsuBtn{padding:9px;font-size:15px;margin-top:2px}
+.brow .btn{padding:8px!important;font-size:14px!important}
+.cmp{display:grid;grid-template-columns:44% 1fr;column-gap:4px}
+.cmp .row:nth-child(1),.cmp .row:nth-child(2){grid-column:1/-1}
+.cmp .row .lb{flex:0 0 auto}
+.cmp .row:nth-child(3) .lb,.cmp .row:nth-child(4) .lb{flex:0 0 auto;font-size:11px}
+.cmp .row:nth-child(3),.cmp .row:nth-child(4){gap:3px}
+.cmp .row:nth-child(3) .pill,.cmp .row:nth-child(4) .pill{padding:2px 7px}
+#startBtn{flex:1!important}
+.cmp{grid-template-columns:42% 1fr!important}
+.cmp .row:nth-child(3) .pill,.cmp .row:nth-child(4) .pill{padding:2px 5px!important;font-size:11.5px!important;white-space:nowrap}
+.cmp .row:nth-child(3) .pills,.cmp .row:nth-child(4) .pills{flex-wrap:nowrap!important;gap:3px!important}
+.cmp .row:nth-child(3) .lb,.cmp .row:nth-child(4) .lb{white-space:nowrap}
+#weakListBtn,#weakBtn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -127,7 +164,7 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 
   <div class="card cmp">
     <div class="row"><span class="lb">種類</span><div class="pills" id="gType">
-      <button class="pill on" data-v="AB">A＋B 説明文＋物語文</button>
+      <button class="pill on" data-v="AB">A＋B 説明＋物語</button>
       <button class="pill" data-v="A">A 説明文</button>
       <button class="pill" data-v="B">B 物語文</button></div></div>
     <div class="row"><span class="lb">学年</span><div class="pills"><span id="gLv" style="display:contents"></span><span id="gLvQuick" style="display:contents">
@@ -136,10 +173,10 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
       <button class="pill q" data-q="c">中学生</button>
       <button class="pill q" data-q="clr">クリア</button></span></div></div>
     <div class="row"><span class="lb">問題数</span><div class="pills" id="gCount">
-      <button class="pill" data-v="10">10問</button>
-      <button class="pill on" data-v="20">20問</button>
-      <button class="pill" data-v="30">30問</button>
-      <button class="pill" data-v="40">40問</button></div></div>
+      <button class="pill" data-v="10">10</button>
+      <button class="pill on" data-v="20">20</button>
+      <button class="pill" data-v="30">30</button>
+      <button class="pill" data-v="40">40</button></div></div>
     <div class="row"><span class="lb">時間</span><div class="pills" id="gMode">
       <button class="pill on" data-v="7">7秒</button>
       <button class="pill" data-v="5">5秒</button>
@@ -149,10 +186,8 @@ h1{font-size:22px;margin:8px 0 2px;color:#0369a1}
 
   <div class="brow">
     <button class="btn" id="startBtn">テスト開始</button>
-  </div>
-  <div class="brow" style="margin-top:8px">
-    <button class="btn sub2" id="weakListBtn" style="margin-top:0;font-size:13px;padding:9px 6px" disabled>マイ単語 <span id="weakN">0</span>語</button>
-    <button class="btn sub2" id="weakBtn" style="margin-top:0;font-size:13px;padding:9px 6px">マイ単語テスト</button>
+    <button class="btn sub2" id="weakListBtn" style="margin-top:0;font-size:12px;padding:8px 4px" disabled>マイ単語 <span id="weakN">0</span>語</button>
+    <button class="btn sub2" id="weakBtn" style="margin-top:0;font-size:12px;padding:8px 4px">マイ単語テスト</button>
   </div>
   <div class="mgauge"><div class="mg-h"><span>マイ単語ゲージ</span><b id="mgN">0語</b></div><div class="mg-bar"><i id="mgFill"></i></div><div class="mg-s"><span>0</span><span>25</span><span>50</span><span>75</span><span>100語</span></div></div>
   <div class="card hidden" id="weakList" style="margin-top:8px"><h2>マイ単語ランキング（まちがいが多い順）</h2><button class="btn" id="weakTrainBtn" style="margin:2px 0 8px">マイ単語テスト（20問）</button><div id="weakListBody"></div></div>
