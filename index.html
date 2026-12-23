@@ -1721,12 +1721,10 @@ async function makeReport(){
   }
   /* ---- 月のカレンダー（やった日・検定を受けた日） ---- */
   { const key=n=>cy+"-"+String(cm+1).padStart(2,"0")+"-"+String(n).padStart(2,"0");
-    const info=n=>{ const o=dayLog[key(n)]; if(!o) return null; const sl=o.ss||[]; if(!(sl.length||o.n>0)) return null; const ks=sl.filter(q=>q.k==="語彙力検定"); const res=!ks.length?null:ks.some(q=>/→ 合格/.test(q.r||""))?"p":ks.some(q=>/不合格/.test(q.r||""))?"f":""; return {k:ks.length>0, res, my:!!o.my}; };
-    const kMark=(mx,my,sc,res)=>{ x.save(); x.lineCap="round"; x.lineJoin="round"; x.textAlign="center";
-      if(res!=="f"){ x.strokeStyle=res==="p"?"#dc2626":"#5b4636"; x.lineWidth=(res==="p"?6:3.5)*sc; x.beginPath(); x.arc(mx,my,24*sc,0,Math.PI*2); x.stroke(); }
-      x.fillStyle="#5b4636"; x.font=Math.round(27*sc)+"px "+F; x.fillText("検",mx,my+9*sc);
-      if(res==="f"){ x.strokeStyle="#2563eb"; x.lineWidth=4.5*sc; x.beginPath(); x.moveTo(mx-17*sc,my-17*sc); x.lineTo(mx+17*sc,my+17*sc); x.moveTo(mx+17*sc,my-17*sc); x.lineTo(mx-17*sc,my+17*sc); x.stroke(); }
-      x.restore(); };
+    const info=n=>{ const o=dayLog[key(n)]; if(!o) return null; const sl=o.ss||[]; if(!(sl.length||o.n>0)) return null; const ks=sl.filter(q=>q.k==="語彙力検定"); const lvOf=q=>{ const m=/(\d)級/.exec(q.r||""); return m?+m[1]:0; }; const ps=ks.filter(q=>/→ 合格/.test(q.r||"")), fs=ks.filter(q=>/不合格/.test(q.r||"")); const res=!ks.length?null:ps.length?"p":fs.length?"f":""; const lv=res==="p"?Math.min(...ps.map(lvOf)):res==="f"?lvOf(fs[fs.length-1]):0; return {k:ks.length>0, res, lv, my:!!o.my}; };
+    const kMark=(mx,my,sc,res,lv)=>{ if(res!=="p"&&res!=="f") res="p"; x.save(); x.textAlign="left"; x.textBaseline="alphabetic"; const ch=res==="p"?"合":"不"; x.fillStyle=res==="p"?"#ec4899":"#0ea5e9";
+      x.font=Math.round(26*sc)+"px "+F; const w1=x.measureText(ch).width; let t2=lv?String(lv):""; x.font=Math.round(22*sc)+"px "+F; const w2=t2?x.measureText(t2).width+1:0; const x0=mx-(w1+w2)/2;
+      x.font=Math.round(26*sc)+"px "+F; x.fillText(ch,x0,my+9*sc); if(t2){ x.font=Math.round(22*sc)+"px "+F; x.fillText(t2,x0+w1+1,my+9*sc); } x.restore(); };
     const runLen=n=>{ let c=0; for(let k=n;k>=1&&info(k);k--) c++; return c; };
     const td=dt0.getDate(); let streak=0; for(let n=info(td)?td:td-1;n>=1&&info(n);n--) streak++;
     const doneN=[...Array(td).keys()].filter(i=>info(i+1)).length;
@@ -1745,7 +1743,7 @@ async function makeReport(){
       x.textAlign="left"; x.fillStyle=o?"#5b4636":"#94a3b8"; x.font="22px "+F; x.fillText(String(n),cx+12,cyy+28);
       if(o){ const rl=runLen(n); if(rl>=2){ const nw=x.measureText(String(n)).width; x.font="17px "+F; x.fillStyle="#4d7c0f"; x.fillText(`連続${rl}日`,cx+12+nw+8,cyy+28); } }
       if(o){ x.lineCap="round"; x.lineJoin="round"; const mx=cx+cw/2-(o.my?18:0), my=cyy+ch/2+10;
-        if(o.k){ kMark(mx,my,1,o.res); }
+        if(o.k){ kMark(mx,my,1,o.res,o.lv); }
         if(o.my){ x.textAlign="right"; x.fillStyle="#7c3aed"; x.font="20px "+F; x.fillText("マイ",cx+cw-8,cyy+ch-8); } }
       if(n===td){ x.beginPath(); x.roundRect(cx-2,cyy-2,cw+4,ch+4,18); x.lineWidth=5; x.strokeStyle="#ec4899"; x.stroke(); }
     }
@@ -1753,11 +1751,11 @@ async function makeReport(){
     const sw=(f,b2,lw)=>{ x.beginPath(); x.roundRect(lx,ly-18,26,26,7); x.fillStyle=f; x.fill(); x.lineWidth=lw; x.strokeStyle=b2; x.stroke(); };
     const lab=(t)=>{ x.textAlign="left"; x.fillStyle="#475569"; x.font="22px "+F; x.fillText(t,lx+36,ly+2); lx+=36+x.measureText(t).width+34; };
     sw("#ecfccb","#84cc16",3); lab("やった日");
-    kMark(lx+13,ly-5,0.5,""); lab("検定を受けた日");
     sw("#fff","#ec4899",5); lab("きょう");
-    x.textAlign="left"; lx=gx; const ly0=ly; 
-    const ly2=ly+44; kMark(lx+13,ly2-5,0.5,"p"); x.fillStyle="#475569"; x.font="22px "+F; x.fillText("合格",lx+36,ly2+2); lx+=36+x.measureText("合格").width+34;
-    kMark(lx+13,ly2-5,0.5,"f"); x.fillStyle="#475569"; x.fillText("不合格",lx+36,ly2+2); lx+=36+x.measureText("不合格").width+34;
+    const lab2=(t,res)=>{ kMark(lx+16,ly-5,0.8,res,5); x.textAlign="left"; x.fillStyle="#475569"; x.font="22px "+F; x.fillText(t,lx+50,ly+2); lx+=50+x.measureText(t).width+30; };
+    lab2("検定に合格（数字は級）","p");
+    lx=gx; const ly2=ly+44; const sv=ly; 
+    kMark(lx+16,ly2-5,0.8,"f",4); x.textAlign="left"; x.fillStyle="#475569"; x.font="22px "+F; x.fillText("検定に不合格",lx+50,ly2+2); lx+=50+x.measureText("検定に不合格").width+30;
     x.fillStyle="#7c3aed"; x.fillText("マイ＝マイ単語もやった",lx,ly2+2);
     y+=bh+20; }
   const out=document.createElement("canvas"); out.width=W; out.height=y+30; const ox=out.getContext("2d"); ox.fillStyle="#f0f9ff"; ox.fillRect(0,0,W,out.height); ox.drawImage(c,0,0); return out;
